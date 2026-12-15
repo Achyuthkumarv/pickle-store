@@ -1,0 +1,23 @@
+{% extends "accounts/account_base.html" %}
+
+{% block title %}My orders | {{ site_config.store_name }}{% endblock %}
+{% block heading %}My orders{% endblock %}
+{% block header_meta %}{% if paginator.count %}<p class="page-meta">{{ paginator.count }} order{{ paginator.count|pluralize }}{% if is_paginated %} &middot; page {{ page_obj.number }} of {{ paginator.num_pages }}{% endif %}</p>{% endif %}{% endblock %}
+
+{% block account_content %}
+{% if orders %}
+<section class="card account-card" aria-label="Orders">
+  <ul class="order-rows">
+    {% for order in orders %}{% include "accounts/_order_row.html" %}{% endfor %}
+  </ul>
+</section>
+{% include "includes/pagination.html" %}
+{% else %}
+<div class="empty-state account-empty">
+  <h2>No orders yet</h2>
+  <p>Orders you place while logged in will show up here.</p>
+  <p class="account-empty-note">Ordered as a guest before? Those orders aren't linked to your account. Open them from your confirmation email or <a href="{% url 'orders:track' %}">track an order</a>.</p>
+  <a class="btn btn-primary" href="{% url 'catalog:shop' %}">Browse pickles{% include "includes/icon.html" with name="arrow-right" %}</a>
+</div>
+{% endif %}
+{% endblock %}

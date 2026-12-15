@@ -1,0 +1,13 @@
+{% load money %}
+{# free_shipping_remaining already counts how the coupon changes as the order grows, rounded up to whole rupees. The bar shows the amount payable after the discount against the threshold. #}
+{% if totals.free_shipping_remaining %}
+<div class="free-delivery">
+  <p>{% include "includes/icon.html" with name="truck" %}<span>Add <strong>{{ totals.free_shipping_remaining|rupee }}</strong> more for free delivery</span></p>
+  <div class="free-delivery-bar" role="progressbar" aria-label="Progress towards free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ totals.free_shipping_progress }}" aria-valuetext="{{ totals.amount_after_discount|rupee }} of {{ totals.free_shipping_threshold|rupee }} towards free delivery"><span style="width: {{ totals.free_shipping_progress }}%"></span></div>
+</div>
+{% elif totals.free_shipping_unlocked %}
+<div class="free-delivery is-unlocked">
+  <p>{% include "includes/icon.html" with name="check" %}<span>You've unlocked free delivery</span></p>
+  <div class="free-delivery-bar" role="progressbar" aria-label="Progress towards free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Free delivery unlocked"><span style="width: 100%"></span></div>
+</div>
+{% endif %}

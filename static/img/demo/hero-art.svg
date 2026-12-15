@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440">
+  <defs>
+    <clipPath id="hero-jar-body">
+      <path d="M176 136C176 160 132 168 124 214C114 270 128 338 160 376Q166 384 178 384H262Q274 384 280 376C312 338 326 270 316 214C308 168 264 160 264 136Z"/>
+    </clipPath>
+    <clipPath id="hero-cloth">
+      <path d="M170 141C160 116 182 88 220 88C258 88 280 116 270 141Z"/>
+      <path d="M170 139H270C278 150 290 160 294 172Q286 182 278 172Q270 182 262 172Q254 182 246 172Q238 182 230 172Q222 182 214 172Q206 182 198 172Q190 182 182 172Q174 182 166 172Q158 182 146 172C150 160 162 150 170 139Z"/>
+    </clipPath>
+    <linearGradient id="hero-mango" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F7D35C"/>
+      <stop offset=".55" stop-color="#F2AE45"/>
+      <stop offset="1" stop-color="#E07B34"/>
+    </linearGradient>
+    <radialGradient id="hero-blush">
+      <stop offset="0" stop-color="#D2502F" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#D2502F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="220" cy="224" r="178" fill="#F5E1AE"/>
+  <circle cx="220" cy="224" r="200" fill="none" stroke="#E5B84B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+
+  <g class="hero-leaves">
+    <path d="M52 214C70 176 96 146 134 122" fill="none" stroke="#2F5222" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(69 185) rotate(-108)" fill="#3F6B2F"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(69 185) rotate(10)" fill="#5E8A48"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(88 162) rotate(-104)" fill="#5E8A48"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(88 162) rotate(6)" fill="#3F6B2F"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(108 141) rotate(-100)" fill="#3F6B2F"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(108 141) rotate(2)" fill="#5E8A48"/>
+    <path d="M0 0C7-7 21-8 31 0C21 8 7 7 0 0Z" transform="translate(132 123) rotate(-42)" fill="#3F6B2F"/>
+  </g>
+
+  <ellipse cx="226" cy="392" rx="170" ry="13" fill="#23211E" opacity=".12"/>
+
+  <g class="hero-jar">
+    <path d="M176 136C176 160 132 168 124 214C114 270 128 338 160 376Q166 384 178 384H262Q274 384 280 376C312 338 326 270 316 214C308 168 264 160 264 136Z" fill="#FFF9EE"/>
+    <g clip-path="url(#hero-jar-body)">
+      <path d="M100 96H340V204Q326 216 312 205Q298 194 284 208Q270 224 256 207Q242 192 228 208Q214 224 200 207Q186 192 172 208Q158 222 144 206Q126 190 100 204Z" fill="#3F6B2F"/>
+      <path d="M252 204V226A6 6 0 0 1 240 226V204Z" fill="#3F6B2F"/>
+      <path d="M187 204V218A5 5 0 0 1 177 218V204Z" fill="#3F6B2F"/>
+      <path d="M148 186Q162 164 194 154" fill="none" stroke="#6E9A55" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="332" cy="292" rx="66" ry="172" fill="#23211E" opacity=".07"/>
+      <path d="M144 242C138 276 145 318 164 350" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <path d="M176 136C176 160 132 168 124 214C114 270 128 338 160 376Q166 384 178 384H262Q274 384 280 376C312 338 326 270 316 214C308 168 264 160 264 136Z" fill="none" stroke="#D8C39C" stroke-width="2"/>
+    <rect x="164" y="244" width="112" height="80" rx="12" fill="#E5B84B"/>
+    <rect x="171" y="251" width="98" height="66" rx="8" fill="none" stroke="#23211E" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="220" y="275" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="2.6" fill="#23211E">HOMEMADE</text>
+    <text x="220" y="303" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="25" font-weight="700" fill="#23211E">Achaar</text>
+  </g>
+
+  <g class="hero-cloth">
+    <path d="M170 141C160 116 182 88 220 88C258 88 280 116 270 141Z" fill="#B83A2C"/>
+    <path d="M170 139H270C278 150 290 160 294 172Q286 182 278 172Q270 182 262 172Q254 182 246 172Q238 182 230 172Q222 182 214 172Q206 182 198 172Q190 182 182 172Q174 182 166 172Q158 182 146 172C150 160 162 150 170 139Z" fill="#A43024"/>
+    <g clip-path="url(#hero-cloth)" fill="#FBF6EC" opacity=".9">
+      <circle cx="194" cy="108" r="3.4"/><circle cx="220" cy="98" r="3.4"/><circle cx="246" cy="108" r="3.4"/>
+      <circle cx="182" cy="128" r="3.4"/><circle cx="208" cy="122" r="3.4"/><circle cx="234" cy="122" r="3.4"/><circle cx="259" cy="128" r="3.4"/>
+      <circle cx="166" cy="162" r="3"/><circle cx="190" cy="158" r="3"/><circle cx="214" cy="160" r="3"/><circle cx="238" cy="158" r="3"/><circle cx="262" cy="160" r="3"/><circle cx="283" cy="164" r="3"/>
+    </g>
+    <path d="M204 92Q196 116 206 139" fill="none" stroke="#8C271C" stroke-width="2" opacity=".45"/>
+    <path d="M238 92Q246 116 236 139" fill="none" stroke="#8C271C" stroke-width="2" opacity=".45"/>
+    <path d="M168 141Q220 151 272 141" fill="none" stroke="#7A5A33" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="256" cy="145" r="5.5" fill="#7A5A33"/>
+    <path d="M254 149Q248 164 255 179" fill="none" stroke="#7A5A33" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M259 149Q272 160 270 177" fill="none" stroke="#7A5A33" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <g class="hero-mango" transform="translate(352 336) rotate(-30)">
+    <path d="M-46-4C-46-30-16-40 12-36C38-32 56-14 54 6C52 20 44 26 36 26C24 26 18 34 0 36C-30 38-46 22-46-4Z" fill="url(#hero-mango)"/>
+    <ellipse cx="-22" cy="-6" rx="26" ry="22" fill="url(#hero-blush)"/>
+    <path d="M-28-24Q-12-32 8-30" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    <path d="M-46-8Q-52-14-50-22" fill="none" stroke="#5A3A1E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-50-20C-44-44-18-54 4-48C-8-30-28-20-50-20Z" fill="#3F6B2F"/>
+    <path d="M-48-21Q-24-34 0-46" fill="none" stroke="#2F5222" stroke-width="1.5"/>
+  </g>
+
+  <g class="hero-lemon" transform="translate(338 382)">
+    <circle r="30" fill="#E5B84B"/>
+    <circle r="25" fill="#F7DC7C"/>
+    <path d="M0-21V21M-21 0H21M-14.8-14.8L14.8 14.8M14.8-14.8L-14.8 14.8" stroke="#FFF4C8" stroke-width="2.2" stroke-linecap="round"/>
+    <circle r="3.5" fill="#FFF4C8"/>
+  </g>
+
+  <g class="hero-chilli">
+    <path d="M178 380C150 368 104 366 70 348C62 344 56 350 62 356C96 384 146 398 178 396C186 395 186 382 178 380Z" fill="#B83A2C"/>
+    <path d="M84 358C110 370 136 376 162 380" fill="none" stroke="#E07A68" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M174 378C182 372 192 376 190 386C192 396 184 400 176 396Z" fill="#3F6B2F"/>
+    <path d="M188 386C198 386 206 380 210 370" fill="none" stroke="#3F6B2F" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#5A3A1E" opacity=".7">
+    <circle cx="212" cy="404" r="2.6"/><circle cx="224" cy="399" r="2.2"/><circle cx="236" cy="406" r="2.6"/>
+    <circle cx="249" cy="400" r="2.2"/><circle cx="262" cy="405" r="2.4"/><circle cx="120" cy="404" r="2.2"/>
+    <circle cx="106" cy="398" r="2.4"/><circle cx="286" cy="398" r="2"/>
+  </g>
+
+  <path d="M362 112l3.6 10.4L376 126l-10.4 3.6L362 140l-3.6-10.4L348 126l10.4-3.6z" fill="#E5B84B"/>
+  <path d="M396 176l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z" fill="#B83A2C" opacity=".8"/>
+  <path d="M60 272l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#E5B84B"/>
+</svg>

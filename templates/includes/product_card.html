@@ -1,0 +1,46 @@
+{% load money %}
+{# A product in a grid. Needs a product from Product.objects.active().with_prices() with prefetch_related("images", "variants"); with_rating() adds the stars. #}
+{# The button adds one jar of product.default_variant (the cheapest size in stock) and brings the visitor back to this card ("next" ends in #product-<pk>), where main.js shows the message. The aria-label starts with the visible text (WCAG 2.5.3, label in name). Price, MRP and "% off" all describe `shown`: that same size, or the cheapest active one when everything is sold out. #}
+{% with image=product.primary_image variants=product.active_variants add_variant=product.default_variant %}
+{% with shown=add_variant|default:variants.0 %}
+<article class="product-card" id="product-{{ product.pk }}">
+  <a class="product-card-media" href="{{ product.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% if image %}
+    <img src="{% if image.thumbnail %}{{ image.thumbnail.url }}{% else %}{{ image.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">
+    {% with second=product.hover_image %}{% if second %}<img class="product-card-alt" src="{% if second.thumbnail %}{{ second.thumbnail.url }}{% else %}{{ second.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">{% endif %}{% endwith %}
+    {% else %}
+    <span class="product-card-placeholder">{% include "includes/brand_mark.html" %}</span>
+    {% endif %}
+    {% if not add_variant %}<span class="product-flag is-muted">Out of stock</span>{% elif shown.discount_percent %}<span class="product-flag">{{ shown.discount_percent }}% off</span>{% endif %}
+  </a>
+  <div class="product-card-body">
+    <p class="product-card-meta">
+      {% if product.is_veg %}<span class="badge badge-veg">Veg</span>{% else %}<span class="badge badge-nonveg">Non-veg</span>{% endif %}
+      {% include "includes/spice_meter.html" with level=product.spice_score label=product.get_spice_level_display %}
+    </p>
+    <h3 class="product-card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+    {% if product.short_description %}<p class="product-card-desc">{{ product.short_description }}</p>{% endif %}
+    {% if product.review_count %}
+    <div class="product-card-rating">{% include "includes/_stars.html" with rating=product.average_rating %}<span class="rating-count">({{ product.review_count }})</span></div>
+    {% endif %}
+    <div class="product-card-footer">
+      <p class="product-card-price">{% if variants|length > 1 %}<span class="price-from">From</span> {% endif %}<span class="price-now">{{ shown.price|rupee }}</span>{% if shown.compare_at_price %} <s class="price-was"><span class="visually-hidden">MRP </span>{{ shown.compare_at_price|rupee }}</s>{% endif %}</p>
+      <p class="product-card-sizes">{% for variant in variants %}{{ variant.size_label }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+      {% if add_variant %}
+      <form class="product-card-add" method="post" action="{% url 'cart:add' %}" data-add-to-cart>
+        {% csrf_token %}
+        <input type="hidden" name="variant_id" value="{{ add_variant.pk }}">
+        <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}#product-{{ product.pk }}">
+        <button class="btn btn-primary btn-sm btn-block" type="submit" aria-label="Add {{ add_variant.size_label }} of {{ product.name }} to cart">{% include "includes/icon.html" with name="cart" %}<span>Add {{ add_variant.size_label }}</span></button>
+      </form>
+      {% else %}
+      <button class="btn btn-outline btn-sm btn-block" type="button" disabled>Sold out</button>
+      {% endif %}
+      <ul class="messages product-card-messages" data-message-slot hidden></ul>
+      <a class="product-card-more" href="{{ product.get_absolute_url }}">{% if add_variant and variants|length > 1 %}More sizes{% else %}View details{% endif %}<span class="visually-hidden">: {{ product.name }}</span></a>
+    </div>
+  </div>
+</article>
+{% endwith %}
+{% endwith %}

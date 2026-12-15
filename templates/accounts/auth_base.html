@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% comment %}
+Layout of the pages around logging in: log in, create an account, forgotten password (all four
+steps) and logged out. One narrow card in the middle of the page. Never indexed (the views also
+send X-Robots-Tag: noindex).
+{% endcomment %}
+
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+  <div class="container auth-container">
+    <div class="card auth-card">
+      {% block auth_card %}{% endblock %}
+    </div>
+    {% block auth_after %}{% endblock %}
+  </div>
+</section>
+{% endblock %}

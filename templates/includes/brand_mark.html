@@ -1,0 +1,2 @@
+{# The fallback logo when SiteConfig.logo is empty: the store's first letter on the theme's primary colour (the favicon matches: core.views.favicon). #}
+<span class="brand-mark" aria-hidden="true">{{ site_config.store_name|slice:":1"|upper|default:"S" }}</span>

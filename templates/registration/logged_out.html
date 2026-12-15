@@ -1,0 +1,12 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Logged out | {{ site_config.store_name }}{% endblock %}
+
+{% block auth_card %}
+{# Only shown when the page to go to after logging out is the logout page itself; normally LogoutView redirects to LOGOUT_REDIRECT_URL (the home page). #}
+<span class="auth-icon is-done">{% include "includes/icon.html" with name="check" %}</span>
+<h1 class="auth-title">You're logged out</h1>
+<p class="auth-lead">Thanks for visiting. Your cart is kept on your account for next time.</p>
+<a class="btn btn-primary btn-lg btn-block" href="{% url 'catalog:shop' %}">Continue shopping</a>
+<p class="auth-switch"><a href="{% url 'accounts:login' %}">Log in again</a></p>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Our story | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}The story behind {{ site_config.store_name }}: traditional pickles, handmade in small batches from family recipes.{% endblock %}
+
+{% block content %}
+{# REPLACE WITH CLIENT TEXT: the story, process steps and promises below are a starting draft. Replace them with the client's own words before launch. #}
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">About us</p>
+    <h1>Our story</h1>
+    <p class="lead">A small family kitchen with a big love for traditional Indian pickles.</p>
+  </div>
+</section>
+
+<section class="section section-tight about-intro">
+  <div class="container">
+    <div class="prose about-story">
+      <p class="about-first">Pickles were always the pride of our kitchen. Every summer the house filled with the smell of raw mangoes, mustard and chilli as the elders cut, mixed and filled jar after jar for the year ahead.</p>
+      <p>We started {{ site_config.store_name }} to share those same pickles with you. The recipes have not changed: seasonal produce, spices we grind ourselves, good oil and plenty of patience while every batch cures.</p>
+      <p>Each jar is made by hand, in small quantities, so we can taste and check every batch before it leaves our kitchen. We hope it brings a little taste of home to your table.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">How we make it</p>
+      <h2 id="process-title">From market to jar in four unhurried steps</h2>
+    </header>
+    {# REPLACE WITH CLIENT TEXT: confirm each step against the client's actual process. #}
+    <ol class="process-steps">
+      <li class="process-step">
+        <span class="process-icon">{% include "includes/icon.html" with name="basket" %}</span>
+        <p class="process-num">Step 1</p>
+        <h3>Sourcing</h3>
+        <p>Seasonal produce, picked at its best from growers we trust.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-icon">{% include "includes/icon.html" with name="sun" %}</span>
+        <p class="process-num">Step 2</p>
+        <h3>Sun-curing</h3>
+        <p>Cut, salted and left to cure slowly in the sun.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-icon">{% include "includes/icon.html" with name="bowl" %}</span>
+        <p class="process-num">Step 3</p>
+        <h3>Hand-mixing</h3>
+        <p>Blended by hand with freshly ground spices and oil.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-icon">{% include "includes/icon.html" with name="seal" %}</span>
+        <p class="process-num">Step 4</p>
+        <h3>Sealing</h3>
+        <p>Rested, tasted, then sealed tight in clean jars.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section values" aria-labelledby="values-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">What we stand for</p>
+      <h2 id="values-title">Three promises in every jar</h2>
+    </header>
+    <ul class="why-grid">
+      <li class="why-tile">
+        <span class="why-icon">{% include "includes/icon.html" with name="book" %}</span>
+        <h3>Tradition first</h3>
+        <p>Old family recipes, followed faithfully. Never rushed.</p>
+      </li>
+      <li class="why-tile">
+        <span class="why-icon">{% include "includes/icon.html" with name="heart" %}</span>
+        <h3>Made with care</h3>
+        <p>Small batches, made by hand and tasted before packing.</p>
+      </li>
+      <li class="why-tile">
+        <span class="why-icon">{% include "includes/icon.html" with name="sparkle" %}</span>
+        <h3>Fresh to your door</h3>
+        <p>Sealed tight and packed to travel well.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="cta-title">Ready for a taste?</h2>
+        <p>Browse our pickles, or tell us what you are looking for.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-accent btn-lg" href="{% url 'catalog:shop' %}">Shop Now {% include "includes/icon.html" with name="arrow-right" %}</a>
+        <a class="btn btn-light btn-lg" href="{% url 'core:contact' %}">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

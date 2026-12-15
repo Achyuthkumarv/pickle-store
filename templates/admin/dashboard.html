@@ -1,0 +1,7 @@
+{% extends "admin/index.html" %}
+{% load dashboard %}
+{% comment %}
+  The admin index (StoreAdminSite.index_template): the store's numbers and the latest orders
+  (the dashboard_stats tag in core/templatetags/dashboard.py) above the usual list of apps.
+{% endcomment %}
+{% block content %}{% dashboard_stats %}{{ block.super }}{% endblock %}

@@ -1,0 +1,4 @@
+{# Small print under the email card. Needs `site_config`. #}
+<p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:{{ t.muted }};text-align:center;">
+  {{ site_config.store_name }}{% if site_config.business_address %} &middot; {{ site_config.business_address|linebreaksbr }}{% endif %}{% if site_config.fssai_number %}<br>FSSAI Lic. No. {{ site_config.fssai_number }}{% endif %}
+</p>

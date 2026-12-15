@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Track your order | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Check the status of your {{ site_config.store_name }} order.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container container-narrow">
+    <p class="eyebrow">Orders</p>
+    <h1>Track your order</h1>
+    <p class="lead">Enter your order number and the mobile number you gave at checkout.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container container-narrow">
+    <form class="card track-form" method="post" action="{% url 'orders:track' %}" novalidate>
+      {% csrf_token %}
+      {% if too_many %}<div class="form-errors" role="alert"><p>{{ too_many_message }}</p></div>
+      {% elif not_found %}<div class="form-errors" role="alert"><p>{{ not_found_message }} Please check the order number and mobile number and try again.</p></div>{% endif %}
+      <div class="form-row">
+        {% include "includes/form_field.html" with field=form.number %}
+        {% include "includes/form_field.html" with field=form.phone %}
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit">Find my order{% include "includes/icon.html" with name="arrow-right" %}</button>
+      <p class="form-note track-note">Your order number starts with PKL and is in your confirmation email. Can't find it? <a href="{% url 'core:contact' %}">Contact us</a>.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

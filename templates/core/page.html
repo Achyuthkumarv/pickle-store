@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}{{ page.title }} for {{ site_config.store_name }}.{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container container-narrow">
+    <p class="eyebrow">Store policies</p>
+    <h1>{{ page.title }}</h1>
+    <p class="page-meta">Last updated {{ page.updated_at|date:"j F Y" }}</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container container-narrow">
+    {# Page.body is written by staff in admin, never by visitors, so it may contain HTML. #}
+    <article class="card prose">{{ page.body|safe }}</article>
+    <p class="page-help">Questions about this policy? <a href="{% url 'core:contact' %}">Contact us</a>.</p>
+  </div>
+</section>
+{% endblock %}

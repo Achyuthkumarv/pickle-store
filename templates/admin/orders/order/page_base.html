@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+{% comment %}Shared frame of the order pages added by OrderAdmin: cancel, refund and the bulk-action confirmations.{% endcomment %}
+{% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} store-order-page{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+&rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+{% if original %}&rsaquo; <a href="{{ change_url }}">{{ original.number }}</a>{% endif %}
+&rsaquo; {% block crumb %}{{ title }}{% endblock %}
+</div>
+{% endblock %}

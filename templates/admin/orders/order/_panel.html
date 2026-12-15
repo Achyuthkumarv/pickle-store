@@ -1,0 +1,62 @@
+{% load admin_urls money %}
+{% comment %}The order's status, warnings, next-step buttons and contact links (OrderAdmin.order_panel).{% endcomment %}
+<section class="store-panel" aria-labelledby="store-panel-heading">
+  <h2 id="store-panel-heading" class="visually-hidden">Status and next steps</h2>
+  <p class="store-panel__summary">
+    {{ panel.status_badge }} {{ panel.payment_badge }}
+    <span class="store-panel__facts">{{ original.total|rupee }} · {{ original.get_payment_method_display }}{% if original.refunded_amount %} · {{ original.refunded_amount|rupee }} refunded{% endif %} · placed {{ panel.placed }}</span>
+  </p>
+  {% if original.is_payment_held %}
+  <div class="store-banner store-banner--wait">
+    <p><strong>Payment being confirmed.</strong> Razorpay payment {{ original.razorpay_payment_id }} came back from checkout, but Razorpay hasn't confirmed it yet. Don't pack or cancel this order: it is confirmed by itself when Razorpay reports the payment, or press “Check payment with Razorpay”.</p>
+  </div>
+  {% endif %}
+  {% if original.needs_attention %}
+  <div class="store-banner store-banner--alert">
+    <p><strong>⚠ This order needs attention.</strong> Read the notes below and sort it out, then mark it as resolved.</p>
+    {% if original.admin_note %}<pre class="store-banner__note">{{ original.admin_note }}</pre>{% endif %}
+    {% if panel.can_change %}
+    <form method="post" action="{{ panel.resolve_url }}" class="store-inline-form" data-submit-once>{% csrf_token %}
+      <label for="store-resolve-note">What did you do? <span class="store-optional">(optional, saved in the notes)</span></label>
+      <input type="text" id="store-resolve-note" name="note" maxlength="200" autocomplete="off">
+      <button type="submit" class="store-button store-button--primary">Mark as resolved</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if panel.steps %}
+  <h3 class="store-panel__heading">Next step</h3>
+  <ul class="store-steps">
+    {% for step in panel.steps %}
+    <li class="store-step">
+      {% if step.kind == "link" %}
+        <a class="store-button store-button--{{ step.tone }}" href="{{ step.url }}"{% if step.hint %} aria-describedby="step-{{ step.key }}-hint"{% endif %}>{{ step.label }}</a>
+      {% else %}
+        <form method="post" action="{{ step.url }}" data-submit-once{% if step.confirm %} data-confirm="{{ step.confirm }}"{% endif %}>{% csrf_token %}
+          <button type="submit" class="store-button store-button--{{ step.tone }}"{% if step.blocked %} disabled{% endif %}{% if step.blocked or step.hint %} aria-describedby="step-{{ step.key }}-hint"{% endif %}>{{ step.label }}</button>
+        </form>
+      {% endif %}
+      {% if step.blocked %}
+        <p class="store-step__hint store-step__hint--blocked" id="step-{{ step.key }}-hint">{{ step.blocked }}{% if step.key == "ship" %} <a href="#id_tracking_courier">Go to Fulfilment</a>{% endif %}</p>
+      {% elif step.hint %}
+        <p class="store-step__hint" id="step-{{ step.key }}-hint">{{ step.hint }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if panel.can_change and not original.needs_attention %}
+  <details class="store-flag-form">
+    <summary>Flag for attention…</summary>
+    <form method="post" action="{{ panel.flag_url }}" class="store-inline-form" data-submit-once>{% csrf_token %}
+      <label for="store-flag-reason">Why does it need attention?</label>
+      <input type="text" id="store-flag-reason" name="reason" maxlength="200" required autocomplete="off">
+      <button type="submit" class="store-button store-button--secondary">Flag for attention</button>
+    </form>
+  </details>
+  {% endif %}
+  <ul class="store-links">
+    {% for link in panel.links %}<li><a href="{{ link.url }}"{% if link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a></li>{% endfor %}
+    <li><a href="{% url opts|admin_urlname:'history' original.pk|admin_urlquote %}">Edit history</a></li>
+  </ul>
+</section>

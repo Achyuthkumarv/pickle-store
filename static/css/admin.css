@@ -1,0 +1,1031 @@
+/* Admin palette (moved from templates/admin/base_site.html). Both themes are kept: the dark values
+   apply when the phone or computer is in dark mode (prefers-color-scheme) or the moon toggle is
+   chosen, with the same selectors as Django's own files so the toggle keeps working. */
+html[data-theme="light"], :root {
+  --primary: #3F6B2F;
+  --secondary: #2F5222;
+  --accent: #E5B84B;
+  --primary-fg: #FFFFFF;
+  --body-fg: #23211E;
+  --body-bg: #FFFDF8;
+  --body-quiet-color: #625D55;
+  --body-medium-color: #45413B;
+  --body-loud-color: #000000;
+  --header-color: #F4EAD6;
+  --header-branding-color: var(--accent);
+  --header-bg: #22391A;
+  --header-link-color: #FFFFFF;
+  --breadcrumbs-fg: #E7EFDD;
+  --breadcrumbs-link-fg: #FFFFFF;
+  --breadcrumbs-bg: #3F6B2F;
+  --link-fg: #36602A;
+  --link-hover-color: #1E3417;
+  --link-selected-fg: #2F5222;
+  --hairline-color: #EEE4D0;
+  --border-color: #D6C9AE;
+  --error-fg: #A8321F;
+  --message-success-bg: #E1EDD6;
+  --message-warning-bg: #F8E8C1;
+  --message-error-bg: #F8E1DC;
+  --darkened-bg: #FBF6EC;
+  --selected-bg: #F4EAD6;
+  --selected-row: #FFF3CF;
+  --button-fg: #FFFFFF;
+  --button-bg: #3F6B2F;
+  --button-hover-bg: #2F5222;
+  --default-button-bg: #2F5222;
+  --default-button-hover-bg: #1E3417;
+  --close-button-bg: #625D55;
+  --close-button-hover-bg: #45413B;
+  --delete-button-bg: #A8321F;
+  --delete-button-hover-bg: #8A2718;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #4E7F3B;
+    --secondary: #2F5222;
+    --primary-fg: #F7F3E8;
+    --body-fg: #ECE6D8;
+    --body-bg: #14170F;
+    --body-quiet-color: #BFB7A6;
+    --body-medium-color: #D8D1C1;
+    --body-loud-color: #FFFFFF;
+    --header-color: #E5DDC9;
+    --header-bg: #1B2C14;
+    --breadcrumbs-fg: #CFE0BF;
+    --breadcrumbs-link-fg: #FFFFFF;
+    --breadcrumbs-bg: #2F5222;
+    --link-fg: #A8D08A;
+    --link-hover-color: #CBE7B6;
+    --link-selected-fg: #BEDFA5;
+    --hairline-color: #2A3023;
+    --border-color: #414A36;
+    --error-fg: #F29B8F;
+    --message-success-bg: #24391B;
+    --message-warning-bg: #4A3A12;
+    --message-error-bg: #4E1C15;
+    --darkened-bg: #1C2016;
+    --selected-bg: #262C1F;
+    --selected-row: #33401F;
+    --button-bg: #3F6B2F;
+    --button-hover-bg: #4E7F3B;
+    --default-button-bg: #4E7F3B;
+    --default-button-hover-bg: #5C8F47;
+    --close-button-bg: #414A36;
+    --close-button-hover-bg: #5A6549;
+    --delete-button-bg: #A8321F;
+    --delete-button-hover-bg: #C0402B;
+    color-scheme: dark;
+  }
+}
+html[data-theme="dark"] {
+  --primary: #4E7F3B;
+  --secondary: #2F5222;
+  --primary-fg: #F7F3E8;
+  --body-fg: #ECE6D8;
+  --body-bg: #14170F;
+  --body-quiet-color: #BFB7A6;
+  --body-medium-color: #D8D1C1;
+  --body-loud-color: #FFFFFF;
+  --header-color: #E5DDC9;
+  --header-bg: #1B2C14;
+  --breadcrumbs-fg: #CFE0BF;
+  --breadcrumbs-link-fg: #FFFFFF;
+  --breadcrumbs-bg: #2F5222;
+  --link-fg: #A8D08A;
+  --link-hover-color: #CBE7B6;
+  --link-selected-fg: #BEDFA5;
+  --hairline-color: #2A3023;
+  --border-color: #414A36;
+  --error-fg: #F29B8F;
+  --message-success-bg: #24391B;
+  --message-warning-bg: #4A3A12;
+  --message-error-bg: #4E1C15;
+  --darkened-bg: #1C2016;
+  --selected-bg: #262C1F;
+  --selected-row: #33401F;
+  --button-bg: #3F6B2F;
+  --button-hover-bg: #4E7F3B;
+  --default-button-bg: #4E7F3B;
+  --default-button-hover-bg: #5C8F47;
+  --close-button-bg: #414A36;
+  --close-button-hover-bg: #5A6549;
+  --delete-button-bg: #A8321F;
+  --delete-button-hover-bg: #C0402B;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Store admin: dashboard tiles, order badges, the order page's next-step panel
+   and the cancel/refund pages. Loaded on every admin page by
+   templates/admin/base_site.html, which also sets Django's theme variables
+   (--body-bg, --link-fg, ...). The colours below follow the same light/dark
+   switch as Django's admin: prefers-color-scheme, overridden by the theme
+   toggle (html[data-theme]).
+   ========================================================================== */
+
+html[data-theme="light"],
+:root {
+  --store-wait-bg: #FBE3CC;
+  --store-wait-fg: #6B3504;
+  --store-new-bg: #F8E8C1;
+  --store-new-fg: #5A4108;
+  --store-busy-bg: #DCE7F3;
+  --store-busy-fg: #1B4368;
+  --store-shipped-bg: #D3ECE6;
+  --store-shipped-fg: #0D4F44;
+  --store-done-bg: #E1EDD6;
+  --store-done-fg: #284719;
+  --store-off-bg: #ECE7DE;
+  --store-off-fg: #4A453E;
+  --store-alert-bg: #F8E1DC;
+  --store-alert-fg: #86261A;
+  --store-card-bg: #FFFFFF;
+  --store-card-border: #E4D8BF;
+  --store-good: #3F6B2F;
+  --store-warn: #C28A12;
+  --store-bad: #B83A2C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --store-wait-bg: #4A2E12;
+    --store-wait-fg: #F7C995;
+    --store-new-bg: #463A12;
+    --store-new-fg: #F0D891;
+    --store-busy-bg: #1C3350;
+    --store-busy-fg: #B3D1F2;
+    --store-shipped-bg: #123F38;
+    --store-shipped-fg: #9ADCCF;
+    --store-done-bg: #24391B;
+    --store-done-fg: #BEDFA5;
+    --store-off-bg: #34302A;
+    --store-off-fg: #D5CEC1;
+    --store-alert-bg: #4E1C15;
+    --store-alert-fg: #F6B0A5;
+    --store-card-bg: #1C2016;
+    --store-card-border: #394130;
+    --store-good: #7FB561;
+    --store-warn: #E5B84B;
+    --store-bad: #F08A7E;
+  }
+}
+
+html[data-theme="dark"] {
+  --store-wait-bg: #4A2E12;
+  --store-wait-fg: #F7C995;
+  --store-new-bg: #463A12;
+  --store-new-fg: #F0D891;
+  --store-busy-bg: #1C3350;
+  --store-busy-fg: #B3D1F2;
+  --store-shipped-bg: #123F38;
+  --store-shipped-fg: #9ADCCF;
+  --store-done-bg: #24391B;
+  --store-done-fg: #BEDFA5;
+  --store-off-bg: #34302A;
+  --store-off-fg: #D5CEC1;
+  --store-alert-bg: #4E1C15;
+  --store-alert-fg: #F6B0A5;
+  --store-card-bg: #1C2016;
+  --store-card-border: #394130;
+  --store-good: #7FB561;
+  --store-warn: #E5B84B;
+  --store-bad: #F08A7E;
+}
+
+/* ---------- Header ---------- */
+
+.store-brand-mark {
+  display: inline-block;
+  vertical-align: middle;
+  margin: -4px 10px 0 0;
+  border-radius: 8px;
+}
+
+#site-name a:link,
+#site-name a:visited {
+  font-weight: 600;
+}
+
+/* ---------- Badges (orders/badges.py) ---------- */
+
+.store-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.store-badge--wait { background: var(--store-wait-bg); color: var(--store-wait-fg); }
+.store-badge--new { background: var(--store-new-bg); color: var(--store-new-fg); }
+.store-badge--busy { background: var(--store-busy-bg); color: var(--store-busy-fg); }
+.store-badge--shipped { background: var(--store-shipped-bg); color: var(--store-shipped-fg); }
+.store-badge--done { background: var(--store-done-bg); color: var(--store-done-fg); }
+.store-badge--off { background: var(--store-off-bg); color: var(--store-off-fg); }
+.store-badge--alert { background: var(--store-alert-bg); color: var(--store-alert-fg); }
+
+@media (forced-colors: active) {
+  .store-badge { border: 1px solid; }
+}
+
+.store-flag {
+  color: var(--store-bad);
+  font-weight: 700;
+}
+
+.store-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Dashboard (templates/admin/_dashboard_stats.html) ---------- */
+
+/* Django's index keeps its content 600px wide next to "Recent actions"; the store dashboard
+   uses the full width for the tiles and lets the app list grow with the window. */
+.dashboard #content {
+  width: auto;
+  max-width: 1400px;
+}
+
+.store-dashboard {
+  margin: 0 0 24px;
+}
+
+.colMS .store-dashboard {
+  margin-right: -300px; /* over the "Recent actions" column (base.css .colMS) */
+}
+
+.store-group {
+  margin: 0 0 22px;
+}
+
+.store-group__title {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--body-loud-color);
+  background: none;
+}
+
+.store-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+ul.store-tiles > li.store-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  list-style: none;
+  padding: 12px 14px;
+  background: var(--store-card-bg);
+  border: 1px solid var(--store-card-border);
+  border-left: 5px solid var(--store-card-border);
+  border-radius: 10px;
+}
+
+ul.store-tiles > li.store-tile--good { border-left-color: var(--store-good); }
+ul.store-tiles > li.store-tile--warn { border-left-color: var(--store-warn); }
+ul.store-tiles > li.store-tile--alert { border-left-color: var(--store-bad); }
+
+.store-tile__link:link,
+.store-tile__link:visited {
+  display: block;
+  color: var(--body-fg);
+  text-decoration: none;
+}
+
+.store-tile__link:hover .store-tile__label,
+.store-tile__link:focus-visible .store-tile__label {
+  text-decoration: underline;
+}
+
+.store-tile__label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--link-fg);
+}
+
+.store-tile__value {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--body-loud-color);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.store-tile__note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--body-quiet-color);
+}
+
+.store-group__help {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--body-quiet-color);
+  max-width: 60em;
+}
+
+.store-table-scroll {
+  overflow-x: auto;
+}
+
+.store-recent table {
+  width: 100%;
+}
+
+/* dashboard.css stretches the first column of every .module table on the index page */
+.dashboard .module.store-recent table th,
+.dashboard .module.store-recent table td {
+  width: auto;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+@media (max-width: 1024px) {
+  .colMS .store-dashboard {
+    margin-right: -290px;
+  }
+}
+
+@media (max-width: 767px) {
+  .colMS .store-dashboard {
+    margin-right: 0;
+  }
+
+  .store-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  ul.store-tiles > li.store-tile {
+    padding: 10px 12px;
+  }
+
+  .store-tile__value {
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- The order page's panel (templates/admin/orders/order/_panel.html) ---------- */
+
+.store-panel {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.store-panel__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+}
+
+.store-panel__facts {
+  color: var(--body-medium-color);
+  font-size: 0.875rem;
+}
+
+.store-panel__heading {
+  margin: 4px 0 10px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--body-loud-color);
+  background: none;
+}
+
+.store-banner {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+}
+
+.store-banner p {
+  margin: 0;
+}
+
+.store-banner--alert { background: var(--store-alert-bg); color: var(--store-alert-fg); }
+.store-banner--wait { background: var(--store-wait-bg); color: var(--store-wait-fg); }
+
+.store-banner__note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  max-height: 14em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-primary);
+  font-size: 0.8125rem;
+  color: var(--body-fg);
+  background: var(--body-bg);
+  border-radius: 6px;
+}
+
+ul.store-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+ul.store-steps > li.store-step {
+  flex: 0 1 15rem;
+  min-width: 11rem;
+  list-style: none;
+  padding: 0;
+}
+
+.store-step form {
+  margin: 0;
+}
+
+.store-step__hint {
+  margin: 5px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--body-quiet-color);
+}
+
+.store-step__hint--blocked {
+  color: var(--body-fg);
+}
+
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--hairline-color);
+}
+
+ul.store-links > li {
+  list-style: none;
+  padding: 0;
+}
+
+.store-links a:link,
+.store-links a:visited {
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px; /* a comfortable tap target on phones */
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-family-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.store-button--primary,
+a.store-button--primary:link,
+a.store-button--primary:visited {
+  background: var(--button-bg);
+  color: var(--button-fg);
+}
+
+.store-button--primary:hover,
+.store-button--primary:focus-visible {
+  background: var(--button-hover-bg);
+  color: var(--button-fg);
+}
+
+.store-button--secondary,
+a.store-button--secondary:link,
+a.store-button--secondary:visited {
+  background: var(--body-bg);
+  color: var(--link-fg);
+  border-color: var(--button-bg);
+}
+
+.store-button--danger,
+a.store-button--danger:link,
+a.store-button--danger:visited {
+  background: var(--body-bg);
+  color: var(--error-fg);
+  border-color: currentColor;
+}
+
+.store-button--danger-solid {
+  background: var(--delete-button-bg);
+  color: #FFFFFF;
+}
+
+.store-button--danger-solid:hover,
+.store-button--danger-solid:focus-visible {
+  background: var(--delete-button-hover-bg);
+}
+
+.store-button--secondary:hover,
+.store-button--danger:hover {
+  background: var(--selected-bg);
+}
+
+.store-button:focus-visible {
+  outline: 3px solid var(--link-fg);
+  outline-offset: 2px;
+}
+
+.store-button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: var(--body-bg);
+  color: var(--body-quiet-color);
+  border-color: var(--border-color);
+}
+
+form.is-sending .store-button {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---------- The order list and the change form ---------- */
+
+#result_list .field-order_number,
+#result_list .field-amount,
+#result_list .field-mobile,
+#result_list .field-placed {
+  white-space: nowrap;
+}
+
+/* Tabular inlines repeat each row's name above it ("1 × Amla Pickle (250 g)"): the columns say it. */
+.model-order .inline-group .tabular td.original p {
+  display: none;
+}
+
+.store-amounts tr,
+.store-amounts tr:nth-child(even) {
+  background: none;
+}
+
+.store-amounts {
+  border-collapse: collapse;
+}
+
+.store-amounts th,
+.store-amounts td {
+  padding: 3px 18px 3px 0;
+  border: 0;
+  font-size: 0.875rem;
+}
+
+.store-amounts th {
+  font-weight: 400;
+  color: var(--body-medium-color);
+}
+
+.store-amounts td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.store-amounts tr:nth-last-child(1) th,
+.store-amounts tr:nth-last-child(1) td {
+  font-weight: 600;
+}
+
+.store-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: -20px 0 30px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--hairline-color);
+}
+
+.store-save-row .store-button {
+  width: auto;
+}
+
+.store-save-row__hint {
+  font-size: 0.75rem;
+  color: var(--body-quiet-color);
+}
+
+/* ---------- Cancel, refund and bulk confirmation pages ---------- */
+
+.store-confirm {
+  max-width: 48rem;
+}
+
+.store-confirm__lead {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--body-loud-color);
+}
+
+.store-confirm__heading {
+  margin: 18px 0 8px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--body-loud-color);
+  background: none;
+}
+
+.store-confirm__items {
+  margin: 0 0 12px;
+}
+
+.store-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 10px 20px;
+  margin: 0 0 18px;
+}
+
+.store-facts dt {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--body-quiet-color);
+}
+
+.store-facts dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.store-field {
+  margin: 0 0 16px;
+}
+
+.store-field label {
+  display: block;
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--body-loud-color);
+}
+
+.store-field input[type="text"],
+.store-field input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 40px;
+  font-size: 1rem;
+}
+
+.store-field .help {
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.store-what-happens {
+  margin: 18px 0;
+  padding: 12px 14px;
+  background: var(--darkened-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.store-what-happens p {
+  margin: 6px 0 0;
+}
+
+.store-what-happens .store-confirm__heading {
+  margin-top: 0;
+}
+
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 18px 0 0;
+}
+
+.store-actions .store-button {
+  width: auto;
+  min-width: 12rem;
+}
+
+.store-plan {
+  width: 100%;
+}
+
+.store-plan td,
+.store-plan th {
+  vertical-align: top;
+}
+
+.store-plan tbody th {
+  white-space: nowrap;
+}
+
+.store-plan__skip td,
+.store-plan__skip th {
+  color: var(--body-quiet-color);
+}
+
+/* ---------- Messages: the skipped orders of a bulk action ---------- */
+
+.messagelist .store-skipped {
+  margin: 6px 0 0;
+  padding: 0 0 0 1.2em;
+}
+
+.messagelist .store-skipped li {
+  display: list-item;
+  list-style: disc;
+  margin: 0;
+  padding: 2px 0;
+  background: none;
+  font-size: inherit;
+  color: inherit;
+}
+
+@media (max-width: 767px) {
+  .store-panel {
+    padding: 14px 12px;
+  }
+
+  ul.store-steps > li.store-step {
+    flex: 1 1 100%;
+  }
+
+  .store-actions .store-button {
+    width: 100%;
+  }
+
+  .store-save-row .store-button {
+    width: 100%;
+  }
+}
+
+/* ---------- Compact number boxes (catalog/admin.py MONEY_INPUT, COUNT_INPUT) ---------- */
+
+.store-input-money {
+  width: 7em;
+}
+
+.store-input-count {
+  width: 5em;
+}
+
+/* ---------- Staff notes and the order panel's small forms (resolve, flag) ---------- */
+
+.store-notes {
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 18em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-primary);
+  font-size: 0.8125rem;
+  color: var(--body-fg);
+  background: var(--darkened-bg);
+  border-radius: 6px;
+}
+
+.store-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0 0;
+}
+
+.store-inline-form label {
+  flex: 1 0 100%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.store-inline-form input[type="text"] {
+  flex: 1 1 16em;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+
+.store-inline-form .store-button {
+  width: auto;
+}
+
+.store-optional {
+  font-weight: 400;
+}
+
+.store-flag-form {
+  margin: 14px 0 0;
+}
+
+.store-flag-form > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--link-fg);
+}
+
+/* ---------- Phones: the order list as cards, the sizes list and bulk pages without sideways scrolling ---------- */
+
+@media (max-width: 600px) {
+  /* Each order is a small card: number and total, the two badges, the customer, then the
+     mobile number and when it was placed. Django's list markup is kept (the checkbox and the
+     link still work); only its layout changes. */
+  .model-order.change-list #result_list thead {
+    display: none;
+  }
+
+  .model-order.change-list #result_list,
+  .model-order.change-list #result_list tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .model-order.change-list #result_list tr {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 12px 10px 12px 40px;
+    border-bottom: 1px solid var(--hairline-color);
+  }
+
+  .model-order.change-list #result_list td,
+  .model-order.change-list #result_list th {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .model-order.change-list #result_list .action-checkbox {
+    position: absolute;
+    left: 10px;
+    top: 14px;
+  }
+
+  .model-order.change-list #result_list .field-order_number {
+    order: 1;
+    flex: 1 1 auto;
+    font-weight: 700;
+  }
+
+  .model-order.change-list #result_list .field-amount {
+    order: 2;
+    font-weight: 700;
+  }
+
+  .model-order.change-list #result_list .field-status_badge {
+    order: 3;
+  }
+
+  .model-order.change-list #result_list .field-payment_badge {
+    order: 4;
+  }
+
+  .model-order.change-list #result_list .field-full_name {
+    order: 5;
+    flex: 1 0 100%;
+  }
+
+  .model-order.change-list #result_list .field-mobile {
+    order: 6;
+  }
+
+  .model-order.change-list #result_list .field-placed {
+    order: 7;
+    color: var(--body-quiet-color);
+  }
+
+  /* Stock & prices: narrower boxes and a wrapping size name keep price, stock and "on sale"
+     on screen at 360-390px. */
+  .store-input-money {
+    width: 4.75em;
+  }
+
+  .store-input-count {
+    width: 3.25em;
+  }
+
+  .model-variant.change-list #result_list th.field-size_name {
+    white-space: normal;
+    min-width: 6em;
+  }
+
+  .model-variant.change-list #result_list td,
+  .model-variant.change-list #result_list th {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .model-variant.change-list #result_list .action-checkbox,
+  .model-variant.change-list #result_list .action-checkbox-column {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  /* The sort markers ("2 ▲") beside sorted column names cost ~25px each; tapping the column
+     name still sorts. */
+  .model-variant.change-list #result_list thead .sortoptions {
+    display: none;
+  }
+
+  /* Fixed columns so the list always fits the phone: the size name takes what is left. */
+  .model-variant.change-list #result_list {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .model-variant.change-list #result_list thead th {
+    white-space: normal;
+  }
+
+  .model-variant.change-list #result_list .action-checkbox-column {
+    width: 28px;
+  }
+
+  .model-variant.change-list #result_list .column-price {
+    width: 84px;
+  }
+
+  .model-variant.change-list #result_list .column-stock {
+    width: 62px;
+  }
+
+  .model-variant.change-list #result_list .column-is_active {
+    width: 58px;
+  }
+
+  /* Bulk-action confirmation (cancel / refund): one card per order instead of a wide table. */
+  .store-plan thead {
+    display: none;
+  }
+
+  .store-plan,
+  .store-plan tbody,
+  .store-plan tr,
+  .store-plan td,
+  .store-plan th {
+    display: block;
+    width: auto;
+  }
+
+  .store-plan tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline-color);
+  }
+
+  .store-plan td,
+  .store-plan th {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .store-plan tbody th {
+    font-size: 1rem;
+  }
+}
+
+/* Site configuration > Look and feel: the generated scales and the contrast notes. */
+.theme-preview { display: grid; gap: 8px; }
+.theme-strip { display: flex; align-items: center; gap: 2px; }
+.theme-strip > span:first-child { width: 72px; color: var(--body-quiet-color); font-size: 0.8125rem; }
+.theme-swatch { width: 28px; height: 28px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.theme-notes { margin: 4px 0 0; padding: 0; list-style: none; }
+.theme-note { margin: 0 0 4px; padding: 6px 10px; border-left: 3px solid var(--border-color); }
+.theme-note.is-warning { border-left-color: var(--error-fg); }
+.theme-note.is-ok { border-left-color: var(--primary); }
+.form-row input[type="color"] { width: 64px; height: 36px; padding: 2px; }

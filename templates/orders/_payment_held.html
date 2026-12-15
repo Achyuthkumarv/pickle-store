@@ -1,0 +1,4 @@
+{# A payment came back from Checkout but Razorpay hasn't confirmed it yet (Order.is_payment_held): no Pay button anywhere, just this. Needs `order`; `whatsapp_link` is optional. #}
+<p class="status-chip is-pending">{% include "includes/icon.html" with name="clock" %}Confirming payment</p>
+<p>We're confirming your payment. You'll get an email as soon as it's confirmed — please don't pay again.</p>
+<p class="payment-held-help">Questions? {% if whatsapp_link %}<a class="text-link" href="{{ whatsapp_link }}" rel="noopener" target="_blank">{% include "includes/whatsapp_glyph.html" %}Chat with us on WhatsApp</a>{% else %}<a class="text-link" href="{% url 'core:contact' %}">{% include "includes/icon.html" with name="chat" %}Contact us</a>{% endif %} and mention <strong>{{ order.number }}</strong>.</p>

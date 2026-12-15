@@ -1,0 +1,18 @@
+{# The account menu beside (desktop) or above (phones) every account page. Logging out is a POST form. #}
+<nav class="account-nav" aria-label="Your account">
+  {% with current=request.resolver_match.url_name %}
+  <ul class="account-nav-links">
+    <li><a href="{% url 'accounts:dashboard' %}"{% if current == "dashboard" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="home" %}Overview</a></li>
+    <li><a href="{% url 'accounts:orders' %}"{% if current == "orders" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="box" %}Orders</a></li>
+    <li><a href="{% url 'accounts:addresses' %}"{% if "address" in current %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="pin" %}Addresses</a></li>
+    <li><a href="{% url 'accounts:profile' %}"{% if current == "profile" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="user" %}Profile</a></li>
+    <li><a href="{% url 'accounts:password_change' %}"{% if "password" in current %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="key" %}Password</a></li>
+    <li class="account-nav-logout">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="account-nav-button" type="submit">{% include "includes/icon.html" with name="logout" %}Log out</button>
+      </form>
+    </li>
+  </ul>
+  {% endwith %}
+</nav>

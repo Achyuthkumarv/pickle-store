@@ -1,0 +1,54 @@
+{% load money phone theme %}{% email_theme as t %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order {{ order.number }} confirmed</title>
+</head>
+<body style="margin:0;padding:0;background:{{ t.paper }};">
+  {# Preview text shown by inbox lists; hidden in the message itself. #}
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{{ t.paper }};">Order {{ order.number }} is confirmed. Total {{ order.total|rupee }}.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ t.paper }};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:{{ t.card }};border:1px solid {{ t.border }};border-radius:12px;font-family:Arial,Helvetica,sans-serif;color:{{ t.ink }};">
+        <tr><td style="padding:18px 28px;background:{{ t.primary }};border-radius:12px 12px 0 0;">
+          <a href="{{ site_url }}" style="color:{{ t.on_primary }};text-decoration:none;font-family:{{ t.display_font }};font-size:22px;font-weight:bold;">{{ site_config.store_name }}</a>
+        </td></tr>
+
+        <tr><td style="padding:28px 28px 4px;">
+          <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ t.accent_text }};font-weight:bold;">Order confirmed</p>
+          <h1 style="margin:0 0 12px;font-family:{{ t.display_font }};font-size:26px;line-height:1.25;color:{{ t.ink }};">Thank you, {{ order.first_name }}!</h1>
+          <p style="margin:0 0 20px;font-size:16px;line-height:1.6;">{% if order.payment_method == "cod" %}We've received your order and it's confirmed. Please keep <strong>{{ order.total|rupee }}</strong> ready: you'll pay in cash when it arrives.{% elif order.payment_method == "none" %}Your order is confirmed. There's nothing to pay.{% else %}We've received your payment of <strong>{{ order.total|rupee }}</strong> and your order is confirmed.{% endif %} We'll let you know when it ships.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="border-radius:999px;background:{{ t.primary }};"><a href="{{ order_url }}" style="display:inline-block;padding:12px 26px;font-size:16px;font-weight:bold;color:{{ t.on_primary }};text-decoration:none;border-radius:999px;">View your order</a></td>
+          </tr></table>
+        </td></tr>
+
+        <tr><td style="padding:24px 28px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ t.sunken }};border-radius:8px;font-size:14px;line-height:1.5;">
+            <tr>
+              <td style="padding:12px 16px;"><span style="color:{{ t.muted }};">Order number</span><br><strong>{{ order.number }}</strong></td>
+              <td style="padding:12px 16px;"><span style="color:{{ t.muted }};">Placed on</span><br><strong>{{ order.created_at|date:"j M Y" }}</strong></td>
+            </tr>
+            <tr><td colspan="2" style="padding:0 16px 12px;"><span style="color:{{ t.muted }};">Payment</span><br><strong>{{ order.payment_summary }}</strong></td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="padding:24px 28px 0;">
+          <h2 style="margin:0 0 4px;font-family:{{ t.display_font }};font-size:19px;color:{{ t.ink }};">Your order</h2>
+          {% include "emails/_order_summary.html" %}
+        </td></tr>
+
+        <tr><td style="padding:24px 28px 0;">
+          <h2 style="margin:0 0 8px;font-family:{{ t.display_font }};font-size:19px;color:{{ t.ink }};">Delivering to</h2>
+          <p style="margin:0;font-size:15px;line-height:1.6;">{% for line in order.shipping_address_lines %}{{ line }}<br>{% endfor %}{{ order.phone|phone }}</p>
+          {% if site_config.delivery_estimate_text %}<p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:{{ t.primary_text }};">{{ site_config.delivery_estimate_text }}</p>{% endif %}
+        </td></tr>
+
+        {% include "emails/_footer.html" %}
+      </table>
+      {% include "emails/_store_details.html" %}
+    </td></tr>
+  </table>
+</body>
+</html>

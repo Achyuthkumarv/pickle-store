@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Questions about an order, bulk or gifting enquiries? Get in touch with {{ site_config.store_name }}.{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>We'd love to hear from you</h1>
+    <p class="lead">Questions about an order, bulk or gifting enquiries, or feedback on your favourite pickle: send us a message and we will get back to you.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container contact-grid{% if not site_config.has_contact_details %} contact-grid-single{% endif %}">
+    <form class="card contact-form" method="post" action="{% url 'core:contact' %}">
+      {% csrf_token %}
+      <h2 class="card-title">Send us a message</h2>
+      {% if form.non_field_errors %}
+      <div class="form-errors" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+      {% endif %}
+      <div class="form-row">
+        {% include "includes/form_field.html" with field=form.name %}
+        {% include "includes/form_field.html" with field=form.email %}
+      </div>
+      {% include "includes/form_field.html" with field=form.phone %}
+      {% include "includes/form_field.html" with field=form.message %}
+      <div class="hp-field" aria-hidden="true">
+        <label for="{{ form.website.id_for_label }}">{{ form.website.label }}</label>
+        {{ form.website }}
+      </div>
+      <p class="form-note">For questions about an order, please include your order number.</p>
+      <button class="btn btn-primary btn-lg" type="submit">Send message {% include "includes/icon.html" with name="arrow-right" %}</button>
+    </form>
+
+    {% if site_config.has_contact_details %}
+    <aside class="card contact-info" aria-labelledby="contact-info-title">
+      <h2 class="card-title" id="contact-info-title">Other ways to reach us</h2>
+      <ul class="contact-list">
+        {% if site_config.whatsapp_url %}
+        <li><span class="contact-icon contact-icon-wa">{% include "includes/whatsapp_glyph.html" %}</span><div><strong>WhatsApp</strong><a href="{{ site_config.whatsapp_url }}" rel="noopener" target="_blank">Chat with us</a></div></li>
+        {% endif %}
+        {% if site_config.phone %}
+        <li><span class="contact-icon">{% include "includes/icon.html" with name="phone" %}</span><div><strong>Phone</strong><a href="{{ site_config.phone_url }}">{{ site_config.phone }}</a></div></li>
+        {% endif %}
+        {% if site_config.support_email %}
+        <li><span class="contact-icon">{% include "includes/icon.html" with name="mail" %}</span><div><strong>Email</strong><a href="mailto:{{ site_config.support_email }}">{{ site_config.support_email }}</a></div></li>
+        {% endif %}
+        {% if site_config.business_address %}
+        <li><span class="contact-icon">{% include "includes/icon.html" with name="pin" %}</span><div><strong>Address</strong><span>{{ site_config.business_address|linebreaksbr }}</span></div></li>
+        {% endif %}
+      </ul>
+      <p class="contact-note">{{ site_config.delivery_estimate_text }}</p>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

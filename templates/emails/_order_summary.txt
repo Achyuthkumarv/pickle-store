@@ -1,0 +1,7 @@
+{% load money %}{% for item in items %}- {{ item.product_name }} ({{ item.size_label }}) x {{ item.quantity }}: {{ item.line_total|rupee }}
+{% endfor %}
+Subtotal: {{ order.subtotal|rupee }}{% if order.discount_amount %}
+Discount{% if order.coupon_code %} ({{ order.coupon_code }}){% endif %}: -{{ order.discount_amount|rupee }}{% endif %}
+Delivery: {% if order.shipping_charge %}{{ order.shipping_charge|rupee }}{% else %}Free{% endif %}{% if order.cod_charge %}
+Cash on delivery charge: {{ order.cod_charge|rupee }}{% endif %}
+Total: {{ order.total|rupee }} (inclusive of all taxes)

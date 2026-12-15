@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <path id="stamp-ring" d="M160 160m-121 0a121 121 0 1 1 242 0a121 121 0 1 1-242 0"/>
+  </defs>
+  <circle cx="160" cy="160" r="152" fill="none" stroke="#E5B84B" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <circle cx="160" cy="160" r="138" fill="none" stroke="#FBF6EC" stroke-opacity=".22"/>
+  <text font-family="Nunito Sans, sans-serif" font-size="14" font-weight="700" fill="#E5B84B">
+    <textPath href="#stamp-ring" textLength="748" lengthAdjust="spacing">HANDMADE IN SMALL BATCHES &#183; TRADITIONAL FAMILY RECIPES &#183;</textPath>
+  </text>
+  <circle cx="160" cy="160" r="100" fill="#3F6B2F"/>
+  <circle cx="160" cy="160" r="92" fill="none" stroke="#FBF6EC" stroke-opacity=".35" stroke-dasharray="2 5"/>
+  <g transform="translate(96 95) scale(3.2)">
+    <path d="M11.4 14c-1.2-4.6 3.2-8.8 8.6-8.8s9.8 4.2 8.6 8.8z" fill="#B83A2C"/>
+    <path d="M11.6 13.4h16.8l2.6 4.3H9z" fill="#A23024"/>
+    <path d="M11 13.8h18" stroke="#C9A36A" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M11.8 17.7h16.4c3.2 2.6 5 6.3 4.6 10.4-.4 4.4-3.6 7.2-7.6 7.2H14.8c-4 0-7.2-2.8-7.6-7.2-.4-4.1 1.4-7.8 4.6-10.4z" fill="#FBF6EC"/>
+    <rect x="14.2" y="23" width="11.6" height="7.4" rx="1.6" fill="#E5B84B"/>
+    <circle cx="16.5" cy="9.6" r=".9" fill="#FBF6EC"/><circle cx="20.6" cy="7.9" r=".9" fill="#FBF6EC"/><circle cx="24.2" cy="10.4" r=".9" fill="#FBF6EC"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+{% autoescape off %}{% load money phone %}Your pickles are on their way, {{ order.first_name }}!
+
+Order {{ order.number }} has left our kitchen.{% if order.payment_method == "cod" and order.payment_status == "cod_pending" %} Please keep {{ order.total|rupee }} ready to pay in cash on delivery.{% endif %}
+{% if order.tracking_number %}{% if order.tracking_courier %}
+Courier: {{ order.tracking_courier }}{% endif %}
+Tracking number: {{ order.tracking_number }}
+{% endif %}
+Track your order: {{ order_url }}
+
+IN THIS PARCEL
+{% include "emails/_order_summary.txt" %}
+DELIVERING TO
+{% for line in order.shipping_address_lines %}{{ line }}
+{% endfor %}{{ order.phone|phone }}
+
+Questions about your order? Mention {{ order.number }} and we'll help.{% if site_config.support_email %}
+- Reply to this email{% endif %}{% if whatsapp_link %}
+- WhatsApp: {{ whatsapp_link }}{% endif %}{% if site_config.phone %}
+- Call us on {{ site_config.phone }}{% endif %}{% if not site_config.support_email and not whatsapp_link and not site_config.phone %}
+- Send us a message: {{ contact_url }}{% endif %}
+
+{{ site_config.store_name }}
+{% endautoescape %}

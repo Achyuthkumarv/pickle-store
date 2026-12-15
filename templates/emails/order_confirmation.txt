@@ -1,0 +1,26 @@
+{% autoescape off %}{% load money phone %}Thank you, {{ order.first_name }}!
+
+{% if order.payment_method == "cod" %}Your order {{ order.number }} is confirmed. Please keep {{ order.total|rupee }} ready: you'll pay in cash when it arrives.{% elif order.payment_method == "none" %}Your order {{ order.number }} is confirmed. There's nothing to pay.{% else %}We've received your payment of {{ order.total|rupee }} and your order {{ order.number }} is confirmed.{% endif %} We'll let you know when it ships.
+
+View your order: {{ order_url }}
+
+Order number: {{ order.number }}
+Placed on: {{ order.created_at|date:"j M Y, g:i A" }}
+Payment: {{ order.payment_summary }}
+
+YOUR ORDER
+{% include "emails/_order_summary.txt" %}
+DELIVERING TO
+{% for line in order.shipping_address_lines %}{{ line }}
+{% endfor %}{{ order.phone|phone }}
+{% if site_config.delivery_estimate_text %}
+{{ site_config.delivery_estimate_text }}
+{% endif %}
+Questions about your order? Mention {{ order.number }} and we'll help.{% if site_config.support_email %}
+- Reply to this email{% endif %}{% if whatsapp_link %}
+- WhatsApp: {{ whatsapp_link }}{% endif %}{% if site_config.phone %}
+- Call us on {{ site_config.phone }}{% endif %}{% if not site_config.support_email and not whatsapp_link and not site_config.phone %}
+- Send us a message: {{ contact_url }}{% endif %}
+
+{{ site_config.store_name }}
+{% endautoescape %}

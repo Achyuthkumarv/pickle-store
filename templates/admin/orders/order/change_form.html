@@ -1,0 +1,41 @@
+{% extends "admin/change_form.html" %}
+{% comment %}
+  The order page (picked up for orders.Order by name: admin/<app>/<model>/change_form.html).
+  - The next-step panel (OrderAdmin.order_panel) takes the place of the small object-tools links.
+  - The items come right after the delivery address: what to pack, then where it goes.
+  - The Fulfilment section has its own save button, so the courier and tracking number can be
+    saved without scrolling to the bottom; it is Django's "Save and continue editing" (_continue).
+{% endcomment %}
+
+{% block object-tools %}
+{% if change and not is_popup and order_panel %}
+  {% include "admin/orders/order/_panel.html" with panel=order_panel %}
+{% endif %}
+{% endblock %}
+
+{% block field_sets %}
+{% for fieldset in adminform %}
+  {% include "admin/includes/fieldset.html" with heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=forloop.counter0 %}
+  {% if fieldset.name == "Delivery address" %}
+    {% for inline_admin_formset in inline_admin_formsets %}{% if inline_admin_formset.formset.prefix == "items" %}{% include inline_admin_formset.opts.template %}{% endif %}{% endfor %}
+  {% endif %}
+  {% if fieldset.name == "Fulfilment" and has_change_permission %}
+    <div class="store-save-row">
+      <button type="submit" name="_continue" class="store-button store-button--primary">Save shipping details</button>
+      <span class="store-save-row__hint">Saves the whole page and keeps it open.</span>
+    </div>
+  {% endif %}
+  {% if fieldset.name == "Staff notes" and has_change_permission %}
+    <div class="store-save-row">
+      <button type="submit" name="_continue" class="store-button store-button--primary">Add note</button>
+      <span class="store-save-row__hint">Adds your note with today's date and your email.</span>
+    </div>
+  {% endif %}
+{% endfor %}
+{% endblock %}
+
+{% block inline_field_sets %}
+{% for inline_admin_formset in inline_admin_formsets %}
+  {% if inline_admin_formset.formset.prefix != "items" %}{% include inline_admin_formset.opts.template %}{% endif %}
+{% endfor %}
+{% endblock %}

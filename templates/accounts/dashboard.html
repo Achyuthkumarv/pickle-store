@@ -1,0 +1,66 @@
+{% extends "accounts/account_base.html" %}
+{% load phone %}
+
+{% block title %}My account | {{ site_config.store_name }}{% endblock %}
+{% block heading %}Hello, {{ user.greeting_name }}{% endblock %}
+{% block header_meta %}<p class="page-meta">{{ user.email }}</p>{% endblock %}
+
+{% block account_content %}
+<div class="account-grid">
+  <section class="card account-card account-card-wide" aria-labelledby="recent-orders-title">
+    <div class="account-card-head">
+      <h2 class="account-card-title" id="recent-orders-title">Recent orders</h2>
+      {% if order_count %}<a class="text-link" href="{% url 'accounts:orders' %}">{% if order_count > recent_orders|length %}All {{ order_count }} orders{% else %}All orders{% endif %}{% include "includes/icon.html" with name="arrow-right" %}</a>{% endif %}
+    </div>
+    {% if recent_orders %}
+    <ul class="order-rows">
+      {% for order in recent_orders %}{% include "accounts/_order_row.html" %}{% endfor %}
+    </ul>
+    {% else %}
+    <div class="account-empty">
+      <p class="account-empty-title">No orders yet</p>
+      <p>Orders you place while logged in will show up here.</p>
+      {# Guest orders are never attached by email (it isn't verified); their emailed link still works. #}
+      <p class="account-empty-note">Ordered as a guest before? Those orders aren't linked to your account. Open them from your confirmation email or <a href="{% url 'orders:track' %}">track an order</a>.</p>
+      <a class="btn btn-primary" href="{% url 'catalog:shop' %}">Browse pickles{% include "includes/icon.html" with name="arrow-right" %}</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card account-card" aria-labelledby="default-address-title">
+    <div class="account-card-head">
+      <h2 class="account-card-title" id="default-address-title">Default address</h2>
+      {% if default_address %}<a class="text-link" href="{% url 'accounts:addresses' %}">{% if address_count > 1 %}All {{ address_count }}{% else %}Manage{% endif %}{% include "includes/icon.html" with name="arrow-right" %}</a>{% endif %}
+    </div>
+    {% if default_address %}
+    {% include "accounts/_address.html" with address=default_address %}
+    {% else %}
+    <p class="account-muted">Save an address and checkout fills it in for you.</p>
+    <a class="btn btn-outline btn-sm" href="{% url 'accounts:address_add' %}">{% include "includes/icon.html" with name="plus" %}Add an address</a>
+    {% endif %}
+  </section>
+
+  <section class="card account-card" aria-labelledby="details-title">
+    <div class="account-card-head">
+      <h2 class="account-card-title" id="details-title">Your details</h2>
+      <a class="text-link" href="{% url 'accounts:profile' %}">Edit{% include "includes/icon.html" with name="arrow-right" %}</a>
+    </div>
+    <dl class="account-details">
+      <div><dt>Name</dt><dd>{{ user.get_full_name|default:"Not added yet" }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+      <div><dt>Mobile</dt><dd>{{ user.phone|phone|default:"Not added yet" }}</dd></div>
+    </dl>
+    <p class="account-card-foot"><a class="text-link" href="{% url 'accounts:password_change' %}">{% include "includes/icon.html" with name="key" %}Change password</a></p>
+  </section>
+
+  <section class="card account-card account-card-wide account-quick" aria-labelledby="quick-title">
+    <h2 class="account-card-title" id="quick-title">Quick links</h2>
+    <ul class="account-quick-links">
+      <li><a href="{% url 'catalog:shop' %}">{% include "includes/icon.html" with name="jar" %}Shop pickles</a></li>
+      <li><a href="{% url 'cart:detail' %}">{% include "includes/icon.html" with name="cart" %}Your cart</a></li>
+      <li><a href="{% url 'orders:track' %}">{% include "includes/icon.html" with name="truck" %}Track an order</a></li>
+      <li><a href="{% url 'core:contact' %}">{% include "includes/icon.html" with name="chat" %}Contact us</a></li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

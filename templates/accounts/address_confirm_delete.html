@@ -1,0 +1,18 @@
+{% extends "accounts/account_base.html" %}
+
+{% block title %}Delete address | {{ site_config.store_name }}{% endblock %}
+{% block eyebrow %}Addresses{% endblock %}
+{% block heading %}Delete this address?{% endblock %}
+
+{% block account_content %}
+{# GET shows this page; only the POST below deletes (Django's DeleteView). #}
+<form class="card account-card account-form" method="post" action="{% url 'accounts:address_delete' address.pk %}" data-one-submit>
+  {% csrf_token %}
+  {% include "accounts/_address.html" %}
+  <p class="account-muted">{% if address.is_default %}This is your default address. Your newest other address will become the default.{% else %}Orders already placed to it are not affected.{% endif %}</p>
+  <div class="account-form-actions">
+    <button class="btn btn-danger" type="submit">{% include "includes/icon.html" with name="trash" %}Delete address</button>
+    <a class="text-link" href="{% url 'accounts:addresses' %}">Keep it</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% load static money catalog_tags seo %}
+
+{% block title %}{{ product.name }} | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}{% firstof product.short_description product.name %}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_title %}{{ product.name }}{% endblock %}
+{% block og_description %}{% firstof product.short_description product.name %}{% endblock %}
+{% block og_image %}{{ share_image_url }}{% endblock %}
+{% block structured_data %}{% for data in structured_data %}
+  {{ data|ld_json }}{% endfor %}
+{% endblock %}
+
+{% block content %}
+{% with threshold=site_config.low_stock_threshold main_image=product.primary_image %}
+<div class="container">
+  <nav class="breadcrumbs product-breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{% url 'core:home' %}">Home</a></li>
+      <li><a href="{% url 'catalog:shop' %}">Shop</a></li>
+      <li><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></li>
+      <li><span aria-current="page">{{ product.name }}</span></li>
+    </ol>
+  </nav>
+</div>
+
+<section class="product-main" aria-labelledby="product-title">
+  <div class="container product-layout">
+    <div class="gallery">
+      <div class="gallery-main">
+        {% if main_image %}
+        {# sizes follows .product-layout: one column below 900px (gutters 16px, 32px from 768px), then about 52.5% of the container (1240px wide, gutters 32px, 40px from 1280px) less the 48px gap. #}
+        <img id="gallery-main" src="{{ main_image.image.url }}"{% if main_image.srcset %} srcset="{{ main_image.srcset }}" sizes="(min-width: 1280px) 584px, (min-width: 900px) calc(52.5vw - 59px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"{% endif %} alt="{{ main_image.alt }}" width="{{ main_image.width }}" height="{{ main_image.height }}" fetchpriority="high" data-gallery-main>
+        {% else %}
+        <div class="gallery-placeholder">{% include "includes/brand_mark.html" %}</div>
+        {% endif %}
+        {% if images|length > 1 %}
+        {# Previous / next photo; static/js/catalog.js shows them (without it the thumbnails below are links). #}
+        <div class="gallery-arrows" data-gallery-arrows hidden>
+          <button class="gallery-arrow" type="button" data-gallery-step="-1" aria-controls="gallery-main">{% include "includes/icon.html" with name="arrow-left" %}<span class="visually-hidden">Previous photo</span></button>
+          <button class="gallery-arrow" type="button" data-gallery-step="1" aria-controls="gallery-main">{% include "includes/icon.html" with name="arrow-right" %}<span class="visually-hidden">Next photo</span></button>
+        </div>
+        {% endif %}
+      </div>
+      {% if images|length > 1 %}
+      <ul class="gallery-thumbs" aria-label="More photos">
+        {% for image in images %}
+        <li>
+          {# Without JavaScript each thumbnail simply opens the full-size photo. #}
+          <a class="gallery-thumb" href="{{ image.image.url }}" data-gallery-thumb data-srcset="{{ image.srcset }}" data-width="{{ image.width }}" data-height="{{ image.height }}" data-alt="{{ image.alt }}"{% if image == main_image %} aria-current="true"{% endif %}>
+            <img src="{% if image.thumbnail %}{{ image.thumbnail.url }}{% else %}{{ image.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">
+            <span class="visually-hidden">Show photo {{ forloop.counter }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="product-info">
+      <p class="product-tags">
+        {% if product.is_veg %}<span class="badge badge-veg">Vegetarian</span>{% else %}<span class="badge badge-nonveg">Non-vegetarian</span>{% endif %}
+        <span class="badge badge-spice">{% include "includes/spice_meter.html" with level=product.spice_score label=product.get_spice_level_display show_label=True %}</span>
+      </p>
+      <h1 class="product-title" id="product-title">{{ product.name }}</h1>
+      <div class="rating-summary">
+        {% if product.review_count %}
+        {% include "includes/_stars.html" with rating=product.average_rating %}
+        <a href="#reviews">{{ product.average_rating|floatformat:"-1" }} out of 5 &middot; {{ product.review_count }} review{{ product.review_count|pluralize }}</a>
+        {% else %}
+        <a href="#reviews">No reviews yet</a>
+        {% endif %}
+      </div>
+      {% if product.short_description %}<p class="product-lead">{{ product.short_description }}</p>{% endif %}
+
+      {# Posts variant_id, quantity and (Buy Now) buy_now=1 to cart:add, which re-checks the size, the stock and the quantity. #}
+      <form class="buy-box" id="buy-box" method="post" action="{% url 'cart:add' %}" data-product-form data-add-to-cart>
+        {% csrf_token %}
+        <div class="price-block" aria-live="polite">
+          <span class="price-now" data-price-now>{% if default_variant %}{{ default_variant.price|rupee }}{% else %}{{ product.min_price|rupee }}{% endif %}</span>
+          <s class="price-was" data-price-was{% if not default_variant.compare_at_price %} hidden{% endif %}><span class="visually-hidden">MRP </span><span data-price-was-amount>{{ default_variant.compare_at_price|rupee }}</span></s>
+          <span class="badge badge-offer" data-price-off{% if not default_variant.discount_percent %} hidden{% endif %}>{% if default_variant.discount_percent %}{{ default_variant.discount_percent }}% off{% endif %}</span>
+          <span class="price-note">Inclusive of all taxes</span>
+        </div>
+        <p class="stock-status" aria-live="polite" data-stock-status data-state="{{ default_variant|stock_state:threshold }}">{{ default_variant|stock_label:threshold }}</p>
+
+        <fieldset class="variant-picker">
+          <legend>Choose a size</legend>
+          <div class="variant-pills">
+            {% for variant in variants %}
+            <label class="variant-pill">
+              <input type="radio" name="variant_id" value="{{ variant.pk }}" required{% if variant == default_variant %} checked{% endif %}{% if not variant.is_available %} disabled{% endif %}
+                data-price="{{ variant.price|rupee }}" data-was="{{ variant.compare_at_price|rupee }}" data-off="{{ variant.discount_percent }}"
+                data-stock="{{ variant.stock }}" data-stock-state="{{ variant|stock_state:threshold }}" data-stock-label="{{ variant|stock_label:threshold }}">
+              <span class="variant-pill-body">
+                <span class="variant-size">{{ variant.size_label }}</span>
+                <span class="variant-price">{{ variant.price|rupee }}</span>
+                {% if not variant.is_available %}<span class="variant-note">Sold out</span>{% endif %}
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <div class="qty-field">
+          <label for="quantity">Quantity</label>
+          <div class="qty-stepper">
+            <button class="qty-btn" type="button" data-qty-step="-1" aria-controls="quantity"><span aria-hidden="true">&minus;</span><span class="visually-hidden">Decrease quantity</span></button>
+            <input id="quantity" type="number" name="quantity" value="1" min="1" inputmode="numeric" required{% if default_variant %} max="{{ default_variant.stock }}"{% else %} disabled{% endif %}>
+            <button class="qty-btn" type="button" data-qty-step="1" aria-controls="quantity"><span aria-hidden="true">+</span><span class="visually-hidden">Increase quantity</span></button>
+          </div>
+        </div>
+
+        <div class="buy-actions">
+          <button class="btn btn-primary btn-lg" type="submit"{% if not default_variant %} disabled{% endif %}>{% include "includes/icon.html" with name="cart" %}Add to Cart</button>
+          <button class="btn btn-accent btn-lg" type="submit" name="buy_now" value="1"{% if not default_variant %} disabled{% endif %}>Buy Now</button>
+        </div>
+        {% if not default_variant and site_config.whatsapp_url %}
+        <p class="sold-out-help">Sold out right now. <a href="{{ site_config.whatsapp_url }}" rel="noopener" target="_blank">Ask us on WhatsApp</a> when the next batch is ready.</p>
+        {% endif %}
+      </form>
+      {% if default_variant %}
+      {# Phones: once the buttons above scroll away, this bar keeps the price and "Add to cart" in reach (static/js/catalog.js shows it). Its button submits the form above. #}
+      <div class="buy-bar" data-buy-bar hidden>
+        <p class="buy-bar-info"><span class="buy-bar-name">{{ product.name }}</span> <span class="buy-bar-price" data-price-now-copy>{{ default_variant.price|rupee }}</span></p>
+        <button class="btn btn-primary" type="submit" form="buy-box">Add to cart</button>
+      </div>
+      {% endif %}
+
+      <ul class="product-promises">
+        {% if site_config.free_shipping_threshold %}<li>{% include "includes/icon.html" with name="truck" %}<span>Free delivery on orders of {{ site_config.free_shipping_threshold|rupee }} or more</span></li>{% endif %}
+        {% if site_config.delivery_estimate_text %}<li>{% include "includes/icon.html" with name="clock" %}<span>{{ site_config.delivery_estimate_text }}</span></li>{% endif %}
+        <li>{% include "includes/icon.html" with name="shield" %}<span>Hygienically packed and sealed</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section product-details" aria-label="Product details">
+  <div class="container product-details-grid">
+    <div class="product-story">
+      {% if product.description %}
+      <h2>About this pickle</h2>
+      <div class="prose">{{ product.description|linebreaks }}</div>
+      {% endif %}
+      {% if product.ingredients %}
+      <h2>Ingredients</h2>
+      <p class="ingredients">{{ product.ingredients }}</p>
+      {% endif %}
+    </div>
+    <section class="card product-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">Good to know</h2>
+      <dl class="facts">
+        <div><dt>Net weight</dt><dd>{% for variant in variants %}{{ variant.weight_display }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
+        <div><dt>Type</dt><dd>{% if product.is_veg %}Vegetarian{% else %}Non-vegetarian{% endif %}</dd></div>
+        <div><dt>Spice level</dt><dd>{{ product.get_spice_level_display }}</dd></div>
+        {% if product.shelf_life %}<div><dt>Shelf life</dt><dd>{{ product.shelf_life }}</dd></div>{% endif %}
+        {% if product.storage_instructions %}<div><dt>Storage</dt><dd>{{ product.storage_instructions }}</dd></div>{% endif %}
+        <div><dt>Country of origin</dt><dd>India</dd></div>
+      </dl>
+    </section>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="reviews-head">
+      <h2 id="reviews-title">Customer reviews</h2>
+      {% if product.review_count %}
+      <div class="reviews-summary">
+        {% include "includes/_stars.html" with rating=product.average_rating %}
+        <p><strong>{{ product.average_rating|floatformat:"-1" }}</strong> out of 5 &middot; {{ product.review_count }} review{{ product.review_count|pluralize }}</p>
+      </div>
+      {% endif %}
+    </header>
+    {% if approved_reviews %}
+    <ul class="review-list">
+      {% for review in approved_reviews %}
+      <li class="card review">
+        {% include "includes/_stars.html" with rating=review.rating %}
+        {% if review.title %}<h3 class="review-title">{{ review.title }}</h3>{% endif %}
+        <p class="review-body">{{ review.body|linebreaksbr }}</p>
+        <p class="review-meta">
+          <span class="review-name">{{ review.name }}</span>
+          {% if review.is_verified_purchase %}<span class="review-verified">{% include "includes/icon.html" with name="check" %}Verified purchase</span>{% endif %}
+          <time datetime="{{ review.created_at|date:'Y-m-d' }}">{{ review.created_at|date:"j M Y" }}</time>
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="reviews-empty">
+      <p><strong>No reviews yet.</strong></p>
+      <p>Tried it? Be the first to tell others what you thought.</p>
+    </div>
+    {% endif %}
+
+    <div class="review-write" id="write-review">
+      <div id="review-feedback"><ul class="messages review-messages" data-message-slot hidden></ul></div>
+      {# Open when the form came back with mistakes; closed otherwise so the reviews come first. #}
+      <details class="review-toggle"{% if review_form.is_bound %} open{% endif %}>
+        <summary class="btn btn-outline">{% include "includes/icon.html" with name="star" %}Write a review</summary>
+        <form class="review-form" method="post" action="{% url 'catalog:review' product.slug %}" novalidate data-one-submit>
+          {% csrf_token %}
+          {% include "includes/error_summary.html" with form=review_form message=review_message %}
+          <fieldset class="rating-input{% if review_form.rating.errors %} has-error{% endif %}"{% if review_form.rating.errors %} aria-describedby="{{ review_form.rating.auto_id }}_error"{% endif %}>
+            <legend>Your rating</legend>
+            {# Radios in order 1 to 5, drawn as stars; the stars up to the chosen one light up (static/css/main.css). Arrow keys move between them. #}
+            <div class="star-input">
+              {% for radio in review_form.rating reversed %}
+              <input type="radio" name="{{ radio.data.name }}" id="{{ radio.id_for_label }}" value="{{ radio.data.value }}"{% if radio.data.selected %} checked{% endif %}>
+              <label for="{{ radio.id_for_label }}" title="{{ radio.choice_label }}"><span aria-hidden="true">★</span><span class="visually-hidden">{{ radio.choice_label }}</span></label>
+              {% endfor %}
+              <span class="star-input-words" aria-hidden="true"></span>
+            </div>
+            {% if review_form.rating.errors %}<div class="field-errors" id="{{ review_form.rating.auto_id }}_error">{% for error in review_form.rating.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+          </fieldset>
+          {% include "includes/form_field.html" with field=review_form.title %}
+          {% include "includes/form_field.html" with field=review_form.body %}
+          <div class="form-row">
+            {% include "includes/form_field.html" with field=review_form.name %}
+            {% if review_form.email %}{% include "includes/form_field.html" with field=review_form.email %}{% endif %}
+          </div>
+          {% if not review_form.email %}<p class="help review-as">Reviewing as <strong>{{ user.email }}</strong>. Your email is never shown.</p>{% endif %}
+          <div class="hp-field" aria-hidden="true">
+            <label for="{{ review_form.website.id_for_label }}">{{ review_form.website.label }}</label>
+            {{ review_form.website }}
+          </div>
+          <div class="review-form-actions">
+            <button class="btn btn-primary" type="submit">Submit review</button>
+            <p class="help">Reviews appear once our team has checked them.</p>
+          </div>
+        </form>
+      </details>
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/catalog.js' %}" defer></script>{% endblock %}

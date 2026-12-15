@@ -1,0 +1,7 @@
+{# An order's status as a small coloured label. Needs `order`. #}
+{% if order.is_payment_held %}<span class="status-chip is-pending">{% include "includes/icon.html" with name="clock" %}Confirming payment</span>
+{% elif order.status == "pending_payment" %}<span class="status-chip is-pending">{% include "includes/icon.html" with name="clock" %}{% if order.payment_status == "failed" %}Payment failed{% else %}Awaiting payment{% endif %}</span>
+{% elif order.status == "cancelled" %}<span class="status-chip is-cancelled">{% include "includes/icon.html" with name="close" %}Cancelled{% if order.payment_status == "refunded" %} &middot; refunded{% endif %}</span>
+{% elif order.status == "delivered" %}<span class="status-chip is-delivered">{% include "includes/icon.html" with name="check" %}Delivered</span>
+{% elif order.status == "shipped" %}<span class="status-chip is-shipped">{% include "includes/icon.html" with name="truck" %}Shipped</span>
+{% else %}<span class="status-chip is-{{ order.status }}">{% include "includes/icon.html" with name="check" %}{{ order.get_status_display }}</span>{% endif %}

@@ -1,0 +1,49 @@
+{% load money %}
+{# The cart drawer's contents: cart.views.drawer, and cart add/update/remove when static/js/drawer.js asks for the drawer instead of a redirect (X-Cart-Drawer: 1). Read-only apart from the quantity and remove buttons, which are the cart page's own forms. #}
+{% if notice %}<p class="drawer-notice is-{{ notice.level }}" data-notice="{{ notice.level }}">{{ notice.text }}</p>{% endif %}
+{% if items %}
+{% include "cart/_free_delivery.html" %}
+<ul class="drawer-lines">
+  {% for item in items %}
+  {% with variant=item.variant product=item.variant.product issue=item.issue image=item.variant.product.primary_image %}
+  <li class="drawer-line{% if issue %} has-issue{% endif %}">
+    <span class="drawer-line-media">{% if image %}<img src="{% if image.thumbnail %}{{ image.thumbnail.url }}{% else %}{{ image.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">{% else %}{% include "includes/brand_mark.html" %}{% endif %}</span>
+    <div class="drawer-line-info">
+      <p class="drawer-line-title">{% if issue.kind == "unavailable" %}{{ product.name }}{% else %}<a href="{{ product.get_absolute_url }}">{{ product.name }}</a>{% endif %}</p>
+      <p class="drawer-line-meta">{{ variant.size_label }} <span aria-hidden="true">&middot;</span> {{ variant.price|rupee }}{% if issue %} <span aria-hidden="true">&middot;</span> <strong class="is-problem">{{ issue.message }}</strong>{% endif %}</p>
+      <form class="cart-qty cart-qty-sm" method="post" action="{% url 'cart:update' item.pk %}" data-drawer-form>
+        {% csrf_token %}
+        <button class="cart-qty-btn" type="submit" name="quantity" value="{{ item.quantity|add:"-1" }}"{% if item.quantity <= 1 or issue and issue.kind != "short" %} disabled{% endif %}>{% include "includes/icon.html" with name="minus" %}<span class="visually-hidden">One less {{ product.name }}, {{ variant.size_label }}</span></button>
+        <span class="cart-qty-value"><span class="visually-hidden">Quantity: </span>{{ item.quantity }}</span>
+        <button class="cart-qty-btn" type="submit" name="quantity" value="{{ item.quantity|add:"1" }}"{% if issue or item.quantity >= variant.stock %} disabled{% endif %}>{% include "includes/icon.html" with name="plus" %}<span class="visually-hidden">One more {{ product.name }}, {{ variant.size_label }}</span></button>
+      </form>
+    </div>
+    <div class="drawer-line-end">
+      <p class="drawer-line-total"><span class="visually-hidden">Line total: </span>{{ item.line_total|rupee }}</p>
+      <form method="post" action="{% url 'cart:remove' item.pk %}" data-drawer-form>
+        {% csrf_token %}
+        <button class="link-button" type="submit">Remove<span class="visually-hidden"> {{ product.name }}, {{ variant.size_label }}</span></button>
+      </form>
+    </div>
+  </li>
+  {% endwith %}
+  {% endfor %}
+</ul>
+<div class="drawer-foot">
+  <dl class="drawer-totals">
+    <div><dt>Subtotal</dt><dd>{{ totals.subtotal|rupee }}</dd></div>
+    {% if totals.discount %}<div><dt>Coupon {{ totals.coupon_code }}</dt><dd>&minus;{{ totals.discount|rupee }}</dd></div>{% endif %}
+    <div><dt>Delivery</dt><dd>{% if totals.shipping %}{{ totals.shipping|rupee }}{% else %}Free{% endif %}</dd></div>
+  </dl>
+  <p class="drawer-note">Prices include taxes. {{ site_config.delivery_estimate_text }}</p>
+  {% if has_issues %}<p class="checkout-note is-problem">Please sort out the items marked above to continue.</p>{% endif %}
+  {% if checkout_url and not has_issues %}<a class="btn btn-primary btn-lg btn-block" href="{{ checkout_url }}">Checkout <span aria-hidden="true">&middot;</span> {{ totals.total|rupee }}</a>{% endif %}
+  <a class="btn btn-outline btn-block" href="{% url 'cart:detail' %}">View cart{% if totals.discount == 0 %} and add a coupon{% endif %}</a>
+</div>
+{% else %}
+<div class="drawer-empty">
+  <p>Your cart is empty.</p>
+  <a class="btn btn-primary" href="{% url 'catalog:shop' %}">Start shopping</a>
+</div>
+{% endif %}
+<span hidden data-cart-state data-count="{{ item_count }}"></span>

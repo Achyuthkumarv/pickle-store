@@ -1,0 +1,12 @@
+{# Shop pagination. Needs is_paginated, page_obj and pagination (URLs built by ShopListView; page 1 never has ?page=). #}
+{% if is_paginated %}
+<nav class="pagination" aria-label="Pages">
+  <ul>
+    <li>{% if pagination.previous_url %}<a class="page-link" href="{{ pagination.previous_url }}" rel="prev"><span aria-hidden="true">&lsaquo;</span><span class="visually-hidden">Previous page</span></a>{% else %}<span class="page-link is-disabled" aria-hidden="true">&lsaquo;</span>{% endif %}</li>
+    {% for page in pagination.pages %}
+    <li>{% if page.number == page_obj.number %}<span class="page-link is-current" aria-current="page">{{ page.number }}</span>{% elif not page.url %}<span class="page-gap" aria-hidden="true">{{ page.number }}</span>{% else %}<a class="page-link" href="{{ page.url }}">{{ page.number }}</a>{% endif %}</li>
+    {% endfor %}
+    <li>{% if pagination.next_url %}<a class="page-link" href="{{ pagination.next_url }}" rel="next"><span aria-hidden="true">&rsaquo;</span><span class="visually-hidden">Next page</span></a>{% else %}<span class="page-link is-disabled" aria-hidden="true">&rsaquo;</span>{% endif %}</li>
+  </ul>
+</nav>
+{% endif %}

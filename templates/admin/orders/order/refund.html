@@ -1,0 +1,49 @@
+{% extends "admin/orders/order/page_base.html" %}
+{% load money %}
+{% comment %}
+  Refund one paid online order (OrderAdmin.refund_view): amount and reason, then a confirmation
+  that says what will happen, then orders.workflow.refund() -> payments.services.refund_order().
+{% endcomment %}
+{% block crumb %}Refund{% endblock %}
+{% block content %}
+<div class="store-confirm">
+  <p class="store-panel__summary">{{ status_badge }} {{ payment_badge }}</p>
+  <dl class="store-facts">
+    <div><dt>Customer</dt><dd>{{ original.full_name }}</dd></div>
+    <div><dt>Paid online</dt><dd>{{ original.total|rupee }}</dd></div>
+    <div><dt>Refunded so far</dt><dd>{% if original.refunded_amount %}{{ original.refunded_amount|rupee }}{% else %}Nothing{% endif %}</dd></div>
+    <div><dt>Can still be refunded</dt><dd><strong>{{ original.refundable_amount|rupee }}</strong></dd></div>
+    <div><dt>Razorpay payment</dt><dd>{{ original.razorpay_payment_id }}</dd></div>
+  </dl>
+  {% if form.non_field_errors %}
+    <div class="errornote" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+  {% endif %}
+  {% if confirming %}
+    <h2 class="store-confirm__heading" id="store-confirm-heading" tabindex="-1" data-autofocus>Refund {{ amount|rupee }} to {{ original.full_name }}?</h2>
+    <p class="store-confirm__lead">{{ outcome }}</p>
+    <p>Reason saved on the order: “{{ form.cleaned_data.reason }}”</p>
+    <p>Razorpay sends the money back to the card or bank account the customer paid with; banks usually take a few working days. A refund can't be undone.</p>
+    <form method="post" data-submit-once>{% csrf_token %}
+      {% for field in form %}{{ field.as_hidden }}{% endfor %}
+      <div class="store-actions">
+        <button type="submit" name="confirm" value="yes" class="store-button store-button--danger-solid">Refund {{ amount|rupee }} now</button>
+        <button type="submit" name="edit" value="yes" class="store-button store-button--secondary">Change the amount</button>
+      </div>
+    </form>
+  {% else %}
+    <form method="post" novalidate>{% csrf_token %}
+      {% for field in form.visible_fields %}{% include "admin/orders/order/_field.html" %}{% endfor %}
+      {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+      <div class="store-what-happens">
+        <h2 class="store-confirm__heading">What happens</h2>
+        <p><strong>Refund all {{ original.refundable_amount|rupee }}:</strong> {{ full_outcome }}</p>
+        <p><strong>Refund less:</strong> {{ partial_outcome }}</p>
+      </div>
+      <div class="store-actions">
+        <button type="submit" class="store-button store-button--primary">Review the refund</button>
+        <a class="store-button store-button--secondary" href="{{ change_url }}">Back to the order</a>
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{# Usage: {% include "includes/form_field.html" with field=form.email %} #}
+{# Ids match the aria-describedby that Django 5.2 puts on the widget: <auto_id>_helptext and <auto_id>_error. #}
+<div class="form-field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="optional">(optional)</span>{% endif %}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<div class="field-errors" id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+</div>

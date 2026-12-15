@@ -1,0 +1,7 @@
+{% load phone %}
+{# A saved address as it goes on a parcel. Needs `address`. #}
+<address class="saved-address">
+  <strong class="saved-address-name">{{ address.full_name }}</strong>
+  {% for line in address.street_lines %}<span>{{ line }}</span>{% endfor %}
+  <span class="saved-address-phone">{{ address.phone|phone }}</span>
+</address>

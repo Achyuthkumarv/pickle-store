@@ -1,0 +1,7 @@
+{% comment %}One form field on the order's cancel and refund pages (ids as Django 5.2's aria-describedby expects).{% endcomment %}
+<div class="store-field{% if field.errors %} store-field--error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  {{ field }}
+  {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+</div>

@@ -1,0 +1,7 @@
+{# A single checkbox with its label beside it. Usage: {% include "includes/checkbox_field.html" with field=form.save_address %} #}
+<div class="form-check{% if field.errors %} has-error{% endif %}">
+  {{ field }}
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<div class="field-errors" id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+</div>

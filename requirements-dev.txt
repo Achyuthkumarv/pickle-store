@@ -1,0 +1,8 @@
+# Development and test tools (install with: uv pip install -r requirements-dev.txt)
+-r requirements.txt
+pytest==9.1.1
+pytest-django==4.14.0
+ruff==0.16.8
+# Font subsetting for `manage.py fetch_fonts` (only needed to rebuild static/fonts/)
+fonttools==4.66.1
+brotli==1.2.0

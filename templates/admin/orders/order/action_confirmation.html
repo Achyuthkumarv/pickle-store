@@ -1,0 +1,52 @@
+{% extends "admin/orders/order/page_base.html" %}
+{% load admin_urls l10n money static %}
+{% comment %}
+  Confirmation for the order list's "Cancel selected orders…" and "Refund selected paid orders in
+  full…" actions (OrderAdmin._confirm), in the manner of Django's delete_selected: the orders that
+  can be changed are posted back with post=yes; the others are listed with the reason.
+{% endcomment %}
+{% block extrahead %}{{ block.super }}{{ media }}<script src="{% static 'admin/js/cancel.js' %}" async></script>{% endblock %}
+{% block content %}
+<div class="store-confirm">
+  <p class="store-confirm__lead">{{ intro }}</p>
+  <div class="module store-table-scroll">
+    <table class="store-plan">
+      <thead>
+        <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Total</th><th scope="col">Now</th><th scope="col">What happens</th></tr>
+      </thead>
+      <tbody>
+      {% for row in rows %}
+        <tr{% if not row.plan.allowed %} class="store-plan__skip"{% endif %}>
+          <th scope="row">{{ row.plan.order.number }}</th>
+          <td>{{ row.plan.order.full_name }}</td>
+          <td class="store-num">{{ row.plan.order.total|rupee }}</td>
+          <td>{{ row.status }} {{ row.payment }}</td>
+          <td>{% if row.plan.allowed %}{{ row.plan.summary }}{% else %}<strong>Left as it is:</strong> {{ row.plan.summary }}{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if allowed %}
+    <form method="post" data-submit-once>{% csrf_token %}
+      {% for plan in allowed %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ plan.order.pk|unlocalize }}">{% endfor %}
+      <input type="hidden" name="action" value="{{ action }}">
+      <input type="hidden" name="post" value="yes">
+      {% if ask_reason %}
+        <div class="store-field">
+          <label for="id_reason">Reason (optional)</label>
+          <input type="text" name="reason" id="id_reason" maxlength="200" class="vTextField" aria-describedby="id_reason_helptext">
+          <p class="help" id="id_reason_helptext">Saved on each order, e.g. “Out of mango this season”.</p>
+        </div>
+      {% endif %}
+      <div class="store-actions">
+        <button type="submit" class="store-button store-button--danger-solid">{{ button }}</button>
+        <a href="{% url opts|admin_urlname:'changelist' %}" class="store-button store-button--secondary cancel-link">No, take me back</a>
+      </div>
+    </form>
+  {% else %}
+    <p class="errornote">None of the selected orders can be changed this way.</p>
+    <p><a href="{% url opts|admin_urlname:'changelist' %}" class="cancel-link">Back to the orders</a></p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load money %}
+{# The coupon on the cart (with its saving, or why it doesn't apply right now) or the form to add one. Needs `cart` and `totals`. #}
+<div class="coupon-box">
+  {% if cart.coupon %}
+  <div class="coupon-applied{% if totals.coupon_error %} has-error{% endif %}">
+    <p class="coupon-chip">{% include "includes/icon.html" with name="tag" %}<span class="visually-hidden">Coupon </span>{{ totals.coupon_code }}</p>
+    <form method="post" action="{% url 'cart:remove_coupon' %}">
+      {% csrf_token %}
+      <button class="link-button coupon-remove" type="submit">Remove<span class="visually-hidden"> coupon {{ totals.coupon_code }}</span></button>
+    </form>
+    <p class="coupon-status">{% if totals.coupon_error %}{{ totals.coupon_error }}{% else %}You save {{ totals.discount|rupee }}{% endif %}</p>
+  </div>
+  {% else %}
+  <form class="coupon-form" method="post" action="{% url 'cart:apply_coupon' %}">
+    {% csrf_token %}
+    <label for="coupon-code">Coupon code</label>
+    <div class="coupon-row">
+      <input id="coupon-code" type="text" name="code" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" required>
+      <button class="btn btn-outline btn-sm" type="submit">Apply</button>
+    </div>
+  </form>
+  {% endif %}
+</div>

@@ -1,0 +1,47 @@
+{% load money phone theme %}{% email_theme as t %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order {{ order.number }} is on its way</title>
+</head>
+<body style="margin:0;padding:0;background:{{ t.paper }};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{{ t.paper }};">Your order {{ order.number }} has shipped{% if order.tracking_number %}. Tracking number {{ order.tracking_number }}{% endif %}.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ t.paper }};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:{{ t.card }};border:1px solid {{ t.border }};border-radius:12px;font-family:Arial,Helvetica,sans-serif;color:{{ t.ink }};">
+        <tr><td style="padding:18px 28px;background:{{ t.primary }};border-radius:12px 12px 0 0;">
+          <a href="{{ site_url }}" style="color:{{ t.on_primary }};text-decoration:none;font-family:{{ t.display_font }};font-size:22px;font-weight:bold;">{{ site_config.store_name }}</a>
+        </td></tr>
+
+        <tr><td style="padding:28px 28px 4px;">
+          <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ t.accent_text }};font-weight:bold;">Shipped</p>
+          <h1 style="margin:0 0 12px;font-family:{{ t.display_font }};font-size:26px;line-height:1.25;color:{{ t.ink }};">Your pickles are on their way, {{ order.first_name }}!</h1>
+          <p style="margin:0 0 20px;font-size:16px;line-height:1.6;">Order <strong>{{ order.number }}</strong> has left our kitchen.{% if order.payment_method == "cod" and order.payment_status == "cod_pending" %} Please keep <strong>{{ order.total|rupee }}</strong> ready to pay in cash on delivery.{% endif %}</p>
+          {% if order.tracking_number %}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;background:{{ t.primary_soft }};border-radius:8px;font-size:15px;line-height:1.5;">
+            <tr><td style="padding:14px 16px;">{% if order.tracking_courier %}<span style="color:{{ t.primary_text }};">Courier</span><br><strong>{{ order.tracking_courier }}</strong><br>{% endif %}<span style="color:{{ t.primary_text }};">Tracking number</span><br><strong style="font-size:17px;letter-spacing:1px;">{{ order.tracking_number }}</strong></td></tr>
+          </table>
+          {% endif %}
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="border-radius:999px;background:{{ t.primary }};"><a href="{{ order_url }}" style="display:inline-block;padding:12px 26px;font-size:16px;font-weight:bold;color:{{ t.on_primary }};text-decoration:none;border-radius:999px;">Track your order</a></td>
+          </tr></table>
+        </td></tr>
+
+        <tr><td style="padding:24px 28px 0;">
+          <h2 style="margin:0 0 4px;font-family:{{ t.display_font }};font-size:19px;color:{{ t.ink }};">In this parcel</h2>
+          {% include "emails/_order_summary.html" %}
+        </td></tr>
+
+        <tr><td style="padding:24px 28px 0;">
+          <h2 style="margin:0 0 8px;font-family:{{ t.display_font }};font-size:19px;color:{{ t.ink }};">Delivering to</h2>
+          <p style="margin:0;font-size:15px;line-height:1.6;">{% for line in order.shipping_address_lines %}{{ line }}<br>{% endfor %}{{ order.phone|phone }}</p>
+        </td></tr>
+
+        {% include "emails/_footer.html" %}
+      </table>
+      {% include "emails/_store_details.html" %}
+    </td></tr>
+  </table>
+</body>
+</html>

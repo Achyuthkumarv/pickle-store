@@ -1,0 +1,2 @@
+{# Usage: {% include "includes/_stars.html" with rating=review.rating %}. Decimals such as 4.8 are drawn to the nearest half star; the label keeps the exact value. #}{% load ratings %}
+<p class="stars" role="img" aria-label="Rated {{ rating|floatformat:"-1" }} out of 5">{% for state in rating|star_states %}<span class="star{% if state != "full" %} star-{{ state }}{% endif %}" aria-hidden="true">★</span>{% endfor %}</p>

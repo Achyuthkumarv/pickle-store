@@ -1,0 +1,37 @@
+{% extends "accounts/account_base.html" %}
+
+{% block title %}Addresses | {{ site_config.store_name }}{% endblock %}
+{% block heading %}Saved addresses{% endblock %}
+{% block header_meta %}<p class="page-meta">Checkout fills in your default address. You can pick another one there.</p>{% endblock %}
+
+{% block account_content %}
+{% if addresses %}
+<ul class="address-grid">
+  {% for address in addresses %}
+  <li class="card address-card{% if address.is_default %} is-default{% endif %}">
+    {% if address.is_default %}<p class="address-card-badge">{% include "includes/icon.html" with name="check" %}Default address</p>{% endif %}
+    {% include "accounts/_address.html" %}
+    <div class="address-card-actions">
+      <a class="text-link" href="{% url 'accounts:address_edit' address.pk %}">{% include "includes/icon.html" with name="edit" %}Edit<span class="visually-hidden"> {{ address.full_name }}, {{ address.line1 }}</span></a>
+      <a class="text-link is-danger" href="{% url 'accounts:address_delete' address.pk %}">{% include "includes/icon.html" with name="trash" %}Delete<span class="visually-hidden"> {{ address.full_name }}, {{ address.line1 }}</span></a>
+      {% if not address.is_default %}
+      <form method="post" action="{% url 'accounts:address_default' address.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-outline btn-sm" type="submit">Set as default<span class="visually-hidden"> ({{ address.full_name }}, {{ address.line1 }})</span></button>
+      </form>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+  <li class="address-card address-card-add">
+    <a class="address-add-link" href="{% url 'accounts:address_add' %}">{% include "includes/icon.html" with name="plus" %}Add a new address</a>
+  </li>
+</ul>
+{% else %}
+<div class="empty-state account-empty">
+  <h2>No saved addresses yet</h2>
+  <p>Save your address once and checkout fills it in for you. You can also tick "Save this address" when you check out.</p>
+  <a class="btn btn-primary" href="{% url 'accounts:address_add' %}">{% include "includes/icon.html" with name="plus" %}Add an address</a>
+</div>
+{% endif %}
+{% endblock %}

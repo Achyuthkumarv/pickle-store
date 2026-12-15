@@ -1,0 +1,11 @@
+{% autoescape off %}{% load phone %}New message from the contact form on {{ site_config.store_name }}
+
+Name:  {{ contact.name }}
+Email: {{ contact.email }}
+Phone: {{ contact.phone|phone|default:"(not given)" }}
+Sent:  {{ contact.created_at|date:"j M Y, H:i" }}
+
+{{ contact.message }}
+
+Reply to this email to answer {{ contact.name }} directly.
+{% endautoescape %}

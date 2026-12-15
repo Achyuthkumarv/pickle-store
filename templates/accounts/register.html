@@ -1,0 +1,32 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Create an account | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Create a {{ site_config.store_name }} account to check out faster and see your orders.{% endblock %}
+
+{% block auth_card %}
+{# accounts.views.RegisterView. An account is optional: checkout works without one. #}
+<p class="eyebrow">My account</p>
+<h1 class="auth-title">Create an account</h1>
+<p class="auth-lead">Check out faster with saved addresses and see your orders in one place. You can always order as a guest too.</p>
+
+<form class="auth-form" method="post" action="{% url 'accounts:register' %}" novalidate data-one-submit>
+  {% csrf_token %}
+  {% include "includes/error_summary.html" with message=too_many %}
+  {% include "includes/form_field.html" with field=form.email %}
+  {% if email_taken %}<p class="auth-field-links"><a href="{{ login_url }}">Log in</a><span aria-hidden="true">&middot;</span><a href="{{ reset_url }}">Reset your password</a></p>{% endif %}
+  {% include "includes/form_field.html" with field=form.first_name %}
+  {% include "includes/form_field.html" with field=form.phone %}
+  {% include "includes/form_field.html" with field=form.password1 %}
+  {% include "includes/form_field.html" with field=form.password2 %}
+  <div class="hp-field" aria-hidden="true">
+    <label for="{{ form.website.id_for_label }}">{{ form.website.label }}</label>
+    {{ form.website }}
+  </div>
+  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+  <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+  <p class="auth-note">By creating an account you agree to our <a href="{% url 'core:page' 'terms' %}">terms</a> and <a href="{% url 'core:page' 'privacy-policy' %}">privacy policy</a>.</p>
+</form>
+
+<p class="auth-switch">Already have an account? <a href="{{ login_url }}">Log in</a></p>
+{% if guest_checkout_url %}<p class="auth-switch"><a href="{{ guest_checkout_url }}">Continue as guest</a></p>{% endif %}
+{% endblock %}

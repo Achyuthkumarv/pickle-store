@@ -1,0 +1,18 @@
+{% load money %}
+{# One order in the account's lists; the whole row links to the order. Needs `order` with its items prefetched. #}
+{% with lines=order.items.all %}
+<li class="order-row">
+  <a class="order-row-link" href="{% url 'accounts:order_detail' order.number %}">
+    <span class="order-row-head">
+      <span class="order-row-number">{{ order.number }}</span>
+      <span class="order-row-date">{{ order.created_at|date:"j M Y" }}</span>
+    </span>
+    <span class="order-row-items">{% for line in lines|slice:":2" %}{{ line.product_name }} ({{ line.size_label }}) &times; {{ line.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if lines|length > 2 %} and {{ lines|length|add:"-2" }} more{% endif %}</span>
+    <span class="order-row-foot">
+      {% include "accounts/_status_chip.html" %}
+      <span class="order-row-total">{{ order.total|rupee }}</span>
+    </span>
+    <span class="order-row-arrow" aria-hidden="true">{% include "includes/icon.html" with name="arrow-right" %}</span>
+  </a>
+</li>
+{% endwith %}

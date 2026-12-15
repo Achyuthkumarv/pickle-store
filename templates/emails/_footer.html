@@ -1,0 +1,10 @@
+{# Ways to get help, at the end of the customer emails. Needs `order`, `site_config`, `whatsapp_link` and `contact_url`. #}
+<tr><td style="padding:24px 28px 28px;">
+  <div style="padding:16px 18px;background:{{ t.paper }};border-radius:8px;font-size:14px;line-height:1.7;color:{{ t.ink }};">
+    <strong>Questions about your order?</strong> Mention {{ order.number }} and we'll help.<br>
+    {% if site_config.support_email %}&bull; Reply to this email<br>{% endif %}
+    {% if whatsapp_link %}&bull; <a href="{{ whatsapp_link }}" style="color:{{ t.primary }};font-weight:bold;">Chat with us on WhatsApp</a><br>{% endif %}
+    {% if site_config.phone %}&bull; Call us on {{ site_config.phone }}<br>{% endif %}
+    {% if not site_config.support_email and not whatsapp_link and not site_config.phone %}&bull; <a href="{{ contact_url }}" style="color:{{ t.primary }};font-weight:bold;">Send us a message</a><br>{% endif %}
+  </div>
+</td></tr>

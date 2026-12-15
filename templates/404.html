@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ site_config.store_name }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="error-mark">{% include "includes/brand_mark.html" %}</div>
+    <p class="eyebrow">Error 404</p>
+    <h1>This jar seems to be empty</h1>
+    <p class="lead">We couldn't find the page you were looking for. It may have moved, or the link may be mistyped.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="{% url 'core:home' %}">Back to home</a>
+      <a class="btn btn-outline" href="{% url 'catalog:shop' %}">Browse pickles</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

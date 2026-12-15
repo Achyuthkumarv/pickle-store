@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static money phone %}
+
+{% block title %}Invoice {{ order.number }} | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Invoice for order {{ order.number }} at {{ site_config.store_name }}.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+{# The address holds the order's private token: no analytics here. #}
+{% block analytics %}{% endblock %}
+{# No floating WhatsApp button on order pages: it would sit over amounts; the page has its own WhatsApp link. #}
+{% block body_class %}{% endblock %}
+{% block whatsapp_float %}{% endblock %}
+{% block tabbar %}{% endblock %}
+
+{% block content %}
+{# A print-friendly page ("Save as PDF" in the browser's print dialog); the print styles in main.css hide the site header and footer. Titled "Invoice", not "Tax invoice": prices include taxes and there is no GST breakup. #}
+<section class="section section-tight invoice-section">
+  <div class="container invoice-container">
+    <div class="invoice-actions">
+      <a class="text-link invoice-back" href="{{ order.get_absolute_url }}">{% include "includes/icon.html" with name="arrow-left" %}Back to your order</a>
+      <button class="btn btn-outline btn-sm" type="button" data-print hidden>Print or save as PDF</button>
+    </div>
+
+    <article class="invoice" aria-labelledby="invoice-title">
+      <header class="invoice-head">
+        <div class="invoice-from">
+          <p class="invoice-store">{{ site_config.store_name }}</p>
+          {% if site_config.business_address %}<p>{{ site_config.business_address|linebreaksbr }}</p>{% endif %}
+          {% if site_config.phone or site_config.support_email %}<p>{% if site_config.phone %}Phone: {{ site_config.phone }}{% endif %}{% if site_config.phone and site_config.support_email %}<br>{% endif %}{% if site_config.support_email %}Email: {{ site_config.support_email }}{% endif %}</p>{% endif %}
+          {% if site_config.fssai_number or site_config.gstin %}
+          <p class="invoice-legal">{% if site_config.fssai_number %}FSSAI Lic. No. {{ site_config.fssai_number }}{% endif %}{% if site_config.fssai_number and site_config.gstin %}<br>{% endif %}{% if site_config.gstin %}GSTIN {{ site_config.gstin }}{% endif %}</p>
+          {% endif %}
+        </div>
+        <div class="invoice-meta">
+          <h1 class="invoice-title" id="invoice-title">Invoice</h1>
+          <dl>
+            <div><dt>Invoice no.</dt><dd>{{ order.number }}</dd></div>
+            <div><dt>Order date</dt><dd>{{ order.created_at|date:"j M Y" }}</dd></div>
+            <div><dt>Payment</dt><dd>{{ order.payment_summary }}</dd></div>
+            {% if order.paid_at and order.payment_method != "none" %}<div><dt>Paid on</dt><dd>{{ order.paid_at|date:"j M Y" }}</dd></div>{% endif %}
+          </dl>
+        </div>
+      </header>
+
+      <section class="invoice-to" aria-labelledby="invoice-to-title">
+        <h2 id="invoice-to-title">Bill to / Ship to</h2>
+        <address>{% for line in order.shipping_address_lines %}{{ line }}<br>{% endfor %}Phone: {{ order.phone|phone }}<br>{{ order.email }}</address>
+      </section>
+
+      <table class="invoice-table">
+        <caption class="visually-hidden">Items in order {{ order.number }}</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num col-unit">Unit price</th><th scope="col" class="num">Amount</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr><td>{{ item.product_name }}<span class="invoice-size">{{ item.size_label }}</span></td><td class="num">{{ item.quantity }}</td><td class="num col-unit">{{ item.unit_price|rupee }}</td><td class="num">{{ item.line_total|rupee }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="invoice-summary">{% include "orders/_amounts.html" with hide_note=True %}</div>
+      <p class="invoice-note">All prices are inclusive of applicable taxes.</p>
+      <p class="invoice-thanks">Thank you for shopping with {{ site_config.store_name }}!</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/orders.js' %}" defer></script>{% endblock %}

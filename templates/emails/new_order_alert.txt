@@ -1,0 +1,23 @@
+{% autoescape off %}{% load money phone %}New order {{ order.number }}: {{ order.total|rupee }}
+
+Payment: {% if order.payment_method == "none" %}nothing to pay (coupon covers the order){% else %}{{ order.get_payment_method_display }} ({{ order.get_payment_status_display|lower }}){% endif %}{% if order.payment_method == "cod" %}
+Collect {{ order.total|rupee }} in cash on delivery.{% endif %}
+Placed: {{ order.created_at|date:"j M Y, g:i A" }}
+{% if order.needs_attention %}
+NEEDS ATTENTION
+{{ order.admin_note }}
+{% endif %}
+ITEMS
+{% include "emails/_order_summary.txt" %}
+CUSTOMER
+{{ order.full_name }}
+{{ order.phone|phone }}
+{{ order.email }}
+
+DELIVER TO
+{% for line in order.shipping_address_lines %}{{ line }}
+{% endfor %}{% if order.customer_note %}
+Delivery instructions: {{ order.customer_note }}
+{% endif %}
+Open the order in admin: {{ admin_url }}
+{% endautoescape %}

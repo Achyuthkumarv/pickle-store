@@ -1,0 +1,9 @@
+{% comment %}
+Google Analytics 4, only when a measurement ID is set in Site configuration (the model accepts only
+"G-" followed by letters and digits). Pages whose address holds a private token (order, invoice,
+payment) leave this out by emptying {% block analytics %}, so no token reaches Google.
+https://developers.google.com/tag-platform/gtagjs/install
+{% endcomment %}{% if site_config.ga_measurement_id %}{% with ga=site_config.ga_measurement_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga|urlencode }}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "{{ ga|escapejs }}");</script>
+{% endwith %}{% endif %}

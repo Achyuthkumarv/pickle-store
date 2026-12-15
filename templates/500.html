@@ -1,0 +1,29 @@
+<!doctype html>
+{# Rendered without a request context (no site_config, no database access) and with inline styles, so it still works when the database or static files are the cause of the error. #}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Something went wrong</title>
+  <style>
+    /* System colours: no theme (no database) here, and they follow the visitor's light or dark setting. */
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: Canvas; color: CanvasText; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; padding: 24px; box-sizing: border-box; }
+    main { max-width: 480px; text-align: center; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 0 0 12px; }
+    p { color: color-mix(in srgb, CanvasText 72%, Canvas); margin: 0 0 24px; }
+    .eyebrow { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; margin-bottom: 8px; }
+    a { display: inline-block; background: CanvasText; color: Canvas; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 10px; }
+    a:hover { opacity: .85; }
+    a:focus-visible { outline: 2px solid CanvasText; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Error 500</p>
+    <h1>Something went wrong on our side</h1>
+    <p>Sorry about that. Please try again in a few minutes. If you were placing an order, check your email before ordering again.</p>
+    <a href="/">Back to home</a>
+  </main>
+</body>
+</html>

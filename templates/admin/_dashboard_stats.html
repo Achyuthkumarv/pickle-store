@@ -1,0 +1,45 @@
+{% load money %}
+<section class="store-dashboard" aria-label="Store at a glance">
+{% for group in groups %}
+  <div class="store-group">
+    <h2 class="store-group__title">{{ group.title }}</h2>
+    <ul class="store-tiles">
+    {% for tile in group.tiles %}
+      <li class="store-tile{% if tile.tone %} store-tile--{{ tile.tone }}{% endif %}">
+        <a class="store-tile__link" href="{{ tile.url }}">
+          <span class="store-tile__label">{{ tile.label }}</span>
+          <span class="store-tile__value">{{ tile.value }}</span>
+        </a>
+        {% if tile.links %}<p class="store-tile__note">{% for text, url in tile.links %}<a href="{{ url }}">{{ text }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+        {% if tile.note %}<p class="store-tile__note">{{ tile.note }}</p>{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+    {% if group.help %}<p class="store-group__help">{{ group.help }}</p>{% endif %}
+  </div>
+{% endfor %}
+{% if recent_orders %}
+  <div class="module store-recent">
+    <div class="store-table-scroll">
+      <table>
+        <caption>Recent orders</caption>
+        <thead>
+          <tr><th scope="col">Order</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">Customer</th><th scope="col">Payment</th><th scope="col">Placed</th></tr>
+        </thead>
+        <tbody>
+        {% for row in recent_orders %}
+          <tr>
+            <th scope="row"><a href="{{ row.url }}">{{ row.order.number }}</a>{% if row.order.needs_attention %} <span class="store-flag" title="Needs attention">⚠<span class="visually-hidden"> needs attention</span></span>{% endif %}</th>
+            <td>{{ row.status }}</td>
+            <td class="store-num">{{ row.order.total|rupee }}</td>
+            <td>{{ row.order.full_name }}</td>
+            <td>{{ row.payment }}</td>
+            <td>{{ row.order.created_at|date:"j M, H:i" }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+</section>

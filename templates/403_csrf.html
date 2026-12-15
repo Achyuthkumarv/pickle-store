@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% comment %}
+Shown when a form is refused by Django's CSRF protection (an expired or missing security token):
+django.views.csrf.csrf_failure() renders 403_csrf.html when it exists, with the request, so the
+context processors run and the page looks like the rest of the shop.
+https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-failure-view ; django/views/csrf.py in 5.2.17.
+The one form a customer can lose money over is the payment confirmation on the pay page, so the
+page says what to do after a payment.
+{% endcomment %}
+
+{% block title %}Your session expired | {{ site_config.store_name }}{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="error-mark">{% include "includes/brand_mark.html" %}</div>
+    <p class="eyebrow">Error 403</p>
+    <h1>Your session expired</h1>
+    <p class="lead">For your security, forms on this site only work for a while after the page was opened, and with cookies allowed. Please go back, reload the page and try again.</p>
+    <p class="csrf-payment-note">If you just completed a payment, don't pay again — it will be confirmed automatically. Check your email or track your order.</p>
+    <div class="error-actions">
+      {% url 'orders:track' as track_url %}{% if track_url %}<a class="btn btn-primary" href="{{ track_url }}">Track your order</a>{% endif %}
+      <a class="btn btn-outline" href="{% url 'cart:detail' %}">Go to your cart</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

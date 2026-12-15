@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% comment %}
+  Every admin page: the store's name (StoreAdminSite.each_context reads it from SiteConfig), the
+  jar mark, and the shop's green and cream colours. The admin is themed through its CSS
+  variables, the way "Theming support" shows (https://docs.djangoproject.com/en/5.2/ref/contrib/admin/#theming-support);
+  the names come from django/contrib/admin/static/admin/css/base.css (light) and dark_mode.css
+  (dark, linked in base.html's dark-mode-vars block). The palette is at the top of
+  static/css/admin.css, with the dashboard tiles, order badges and buttons.
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="icon" href="{% url 'core:favicon' %}" type="image/svg+xml">
+<script src="{% static 'js/admin.js' %}" defer></script>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><img class="store-brand-mark" src="{% url 'core:favicon' %}" alt="" width="32" height="32">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% comment %}
+Layout of a signed-in customer's pages: a page header, the account menu (accounts/_nav.html) and
+the page's own content. Private: never indexed, never cached (the views send the headers).
+{% endcomment %}
+
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="page-header account-header">
+  <div class="container">
+    <p class="eyebrow">{% block eyebrow %}My account{% endblock %}</p>
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% block header_meta %}{% endblock %}
+  </div>
+</section>
+
+<section class="section section-tight account-section">
+  <div class="container account-layout">
+    {% include "accounts/_nav.html" %}
+    <div class="account-main">
+      {% block account_content %}{% endblock %}
+    </div>
+  </div>
+</section>
+{% endblock %}

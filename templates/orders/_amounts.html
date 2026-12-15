@@ -1,0 +1,35 @@
+{% load money %}
+{# The amounts stored on the order when it was placed (never worked out again). Needs `order`; pass hide_note=True to leave out the tax note. #}
+<dl class="totals order-amounts">
+  <div class="totals-row">
+    <dt>Subtotal</dt>
+    <dd>{{ order.subtotal|rupee }}</dd>
+  </div>
+  {% if order.discount_amount %}
+  <div class="totals-row totals-discount">
+    <dt>Discount{% if order.coupon_code %} <span class="totals-muted">({{ order.coupon_code }})</span>{% endif %}</dt>
+    <dd>&minus;{{ order.discount_amount|rupee }}</dd>
+  </div>
+  {% endif %}
+  <div class="totals-row">
+    <dt>Delivery</dt>
+    <dd>{% if order.shipping_charge %}{{ order.shipping_charge|rupee }}{% else %}<span class="totals-free">Free</span>{% endif %}</dd>
+  </div>
+  {% if order.cod_charge %}
+  <div class="totals-row">
+    <dt>Cash on delivery charge</dt>
+    <dd>{{ order.cod_charge|rupee }}</dd>
+  </div>
+  {% endif %}
+  <div class="totals-row totals-grand">
+    <dt>Total</dt>
+    <dd>{{ order.total|rupee }}</dd>
+  </div>
+  {% if order.refunded_amount %}
+  <div class="totals-row">
+    <dt>Refunded</dt>
+    <dd>&minus;{{ order.refunded_amount|rupee }}</dd>
+  </div>
+  {% endif %}
+</dl>
+{% if not hide_note %}<p class="totals-note">Inclusive of all taxes</p>{% endif %}

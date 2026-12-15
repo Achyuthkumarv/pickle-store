@@ -1,0 +1,25 @@
+{% extends "accounts/account_base.html" %}
+
+{% block title %}Profile | {{ site_config.store_name }}{% endblock %}
+{% block heading %}Your details{% endblock %}
+
+{% block account_content %}
+<form class="card account-card account-form" method="post" action="{% url 'accounts:profile' %}" novalidate data-one-submit>
+  {% csrf_token %}
+  {% include "includes/error_summary.html" %}
+  <div class="form-row">
+    {% include "includes/form_field.html" with field=form.first_name %}
+    {% include "includes/form_field.html" with field=form.last_name %}
+  </div>
+  {% include "includes/form_field.html" with field=form.phone %}
+  <div class="form-field">
+    <p class="account-static-label">Email address</p>
+    <p class="account-static-value">{{ user.email }}</p>
+    <p class="help">You log in with this address. To change it, please <a href="{% url 'core:contact' %}">contact us</a>.</p>
+  </div>
+  <div class="account-form-actions">
+    <button class="btn btn-primary" type="submit">Save details</button>
+    <a class="text-link" href="{% url 'accounts:dashboard' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

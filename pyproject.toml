@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+python_files = ["test_*.py"]
+filterwarnings = [
+    # WhiteNoise notes that STATIC_ROOT does not exist; tests run without collectstatic.
+    "ignore:No directory at:UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# ruff >= 0.16 also formats code blocks inside Markdown; the plan and docs are prose, not code.
+extend-exclude = ["migrations", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "DJ"]

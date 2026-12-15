@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Your cart | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Your shopping cart at {{ site_config.store_name }}.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+{# Every change on this page is a small POST form (cart:update, cart:remove, the coupon forms), so it works without JavaScript. Viewing the page never changes the cart. #}
+<section class="page-header cart-header">
+  <div class="container">
+    <h1>Your cart</h1>
+    {% if items %}<p class="page-meta">{{ item_count }} item{{ item_count|pluralize }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section section-tight cart-section" aria-label="Cart contents">
+  <div class="container">
+    {% if items %}
+    <div class="cart-layout">
+      <div class="cart-main">
+        <h2 class="visually-hidden">Items in your cart</h2>
+        <ul class="cart-lines">
+          {% for item in items %}{% include "cart/_line.html" %}{% endfor %}
+        </ul>
+        <a class="text-link cart-continue" href="{% url 'catalog:shop' %}">{% include "includes/icon.html" with name="arrow-left" %}Continue shopping</a>
+      </div>
+
+      <section class="card cart-summary" aria-labelledby="summary-title">
+        <h2 class="cart-summary-title" id="summary-title">Order summary</h2>
+        {% include "cart/_coupon.html" %}
+        {# Totals count only what can be bought now (cart.services.billable_lines). #}
+        {% include "cart/_totals.html" with item_count=billable_count excluded=has_issues %}
+        <div class="checkout-actions">
+          {# checkout_url is None until the orders app (Phase 4) adds orders:checkout; the button then switches on by itself. #}
+          {% if checkout_url and not has_issues %}
+          <a class="btn btn-primary btn-lg btn-block" href="{{ checkout_url }}">{% include "includes/icon.html" with name="lock" %}Proceed to Checkout</a>
+          {% else %}
+          <button class="btn btn-primary btn-lg btn-block" type="button" disabled>{% include "includes/icon.html" with name="lock" %}Proceed to Checkout</button>
+          {% if has_issues %}<p class="checkout-note is-problem">Please sort out the items marked above to continue.</p>{% endif %}
+          {% if not checkout_url %}<p class="checkout-note">Checkout opens soon.</p>{% endif %}
+          {% endif %}
+        </div>
+      </section>
+    </div>
+    {% else %}
+    <div class="empty-state cart-empty">
+      {% include "cart/_empty_art.html" %}
+      {# REPLACE WITH CLIENT TEXT: the empty-cart message below. #}
+      <h2>Your cart is empty</h2>
+      <p>Our pickles are made in small batches. Pick a favourite and it will wait for you here.</p>
+      <a class="btn btn-primary" href="{% url 'catalog:shop' %}">Browse pickles{% include "includes/icon.html" with name="arrow-right" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

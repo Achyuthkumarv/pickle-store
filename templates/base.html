@@ -1,0 +1,241 @@
+{% load static flash theme %}<!doctype html>
+<html lang="en" class="no-js" {% theme_attrs %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+  <title>{% block title %}{{ site_config.store_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site_config.tagline }}{% endblock %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {# Sharing previews (WhatsApp, Facebook, X): https://ogp.me/ #}
+  <meta property="og:site_name" content="{{ site_config.store_name }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ site_config.store_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site_config.tagline }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{% block og_image %}{{ default_share_image }}{% endblock %}">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  {% theme_meta %}
+  {% if site_config.favicon %}<link rel="icon" href="{{ site_config.favicon.url }}"{% if site_config.favicon.name|lower|slice:"-4:" == ".svg" %} type="image/svg+xml"{% endif %}>{% else %}<link rel="icon" href="{% url 'core:favicon' %}?v={{ site_config.theme_version }}" type="image/svg+xml">{% endif %}
+  {# Self-hosted fonts (static/fonts, core/fonts.py): the two every page uses load first. #}
+  {% theme_preloads %}
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {# The store's colours, fonts and corners (core/theme.py); after main.css so it overrides its defaults. #}
+  <style>{% theme_css %}</style>
+  {% block extra_head %}{% endblock %}
+  {% block structured_data %}{% endblock %}
+  {% block analytics %}{% include "includes/analytics.html" %}{% endblock %}
+</head>
+{# Order and checkout pages turn the floating WhatsApp button off (both blocks empty): it would sit over amounts and buttons, and those pages link to WhatsApp themselves. #}
+<body{% block body_class %}{% if site_config.whatsapp_url %} class="has-wa-float"{% endif %}{% endblock %}>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% if site_config.announcement_text %}
+  <div class="announcement" role="region" aria-label="Announcement">
+    <div class="container">{{ site_config.announcement_text }}</div>
+  </div>
+  {% endif %}
+
+  {% if not site_config.is_store_open %}
+  <div class="store-closed" role="region" aria-label="Store notice">
+    <div class="container">{% include "includes/icon.html" with name="clock" %}<p><strong>We're not taking orders right now.</strong> You can still browse and fill your cart; checkout opens again soon.</p></div>
+  </div>
+  {% endif %}
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'core:home' %}">
+        {% if site_config.logo %}
+          {% if site_config.logo_dark and site_config.color_mode != "light" %}
+          <picture>{% if site_config.color_mode == "auto" %}<source srcset="{{ site_config.logo_dark.url }}" media="(prefers-color-scheme: dark)">{% endif %}<img class="brand-logo" src="{% if site_config.color_mode == "dark" %}{{ site_config.logo_dark.url }}{% else %}{{ site_config.logo.url }}{% endif %}" alt="{{ site_config.store_name }}" height="40"></picture>
+          {% else %}
+          <img class="brand-logo" src="{{ site_config.logo.url }}" alt="{{ site_config.store_name }}" height="40">
+          {% endif %}
+        {% else %}
+          {% include "includes/brand_mark.html" %}
+          <span class="brand-name">{{ site_config.store_name }}</span>
+        {% endif %}
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          {% with current=request.resolver_match.view_name %}
+          <li><a href="{% url 'core:home' %}"{% if current == "core:home" %} aria-current="page"{% endif %}>Home</a></li>
+          <li class="nav-shop">
+            <a href="{% url 'catalog:shop' %}"{% if current == "catalog:shop" or current == "catalog:category" %} aria-current="page"{% elif current == "catalog:product" %} aria-current="true"{% endif %}>Shop</a>
+            {% if nav_categories %}
+            {# Categories: shown on hover on wide screens; the button opens them for keyboards and touch (static/js/main.js). #}
+            <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="shop-menu" data-submenu-toggle>{% include "includes/icon.html" with name="chevron-down" %}<span class="visually-hidden">Shop categories</span></button>
+            <div class="submenu" id="shop-menu">
+              <ul>
+                {% for category in nav_categories %}<li><a href="{% url 'catalog:category' category.slug %}"{% if current == "catalog:category" and request.resolver_match.kwargs.slug == category.slug %} aria-current="page"{% endif %}>{{ category.name }}</a></li>{% endfor %}
+                <li><a class="submenu-all" href="{% url 'catalog:shop' %}">Shop everything</a></li>
+              </ul>
+            </div>
+            {% endif %}
+          </li>
+          <li><a href="{% url 'core:about' %}"{% if current == "core:about" %} aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{% url 'core:contact' %}"{% if current == "core:contact" %} aria-current="page"{% endif %}>Contact</a></li>
+          {% endwith %}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-search" href="{% url 'catalog:shop' %}#search">{% include "includes/icon.html" with name="search" %}<span class="visually-hidden">Search</span></a>
+        {% block account_link %}
+        {% if user.is_authenticated %}
+        {# A disclosure that works without JavaScript (static/js/main.js closes it on Escape or a click elsewhere). Logging out is a POST form: a GET never logs anyone out. #}
+        <details class="account-menu" data-account-menu>
+          <summary class="account-link">{% include "includes/icon.html" with name="user" %}<span class="account-label">Account</span></summary>
+          <div class="account-panel">
+            <p class="account-panel-who">Logged in as <strong>{{ user.email }}</strong></p>
+            <ul class="account-panel-links">
+              <li><a href="{% url 'accounts:dashboard' %}">{% include "includes/icon.html" with name="home" %}My account</a></li>
+              <li><a href="{% url 'accounts:orders' %}">{% include "includes/icon.html" with name="box" %}My orders</a></li>
+              <li><a href="{% url 'accounts:addresses' %}">{% include "includes/icon.html" with name="pin" %}Addresses</a></li>
+            </ul>
+            <form class="account-panel-logout" method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-outline btn-sm btn-block" type="submit">{% include "includes/icon.html" with name="logout" %}Log out</button>
+            </form>
+          </div>
+        </details>
+        {% else %}
+        {# Back to this page after logging in (not from the account pages themselves). #}
+        <a class="account-link" href="{% url 'accounts:login' %}{% if request.resolver_match and request.resolver_match.app_name != 'accounts' %}?next={{ request.get_full_path|urlencode }}{% endif %}"{% if request.resolver_match.view_name == "accounts:login" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="user" %}<span class="account-label">Log in</span></a>
+        {% endif %}
+        {% endblock %}
+        {% block cart_link %}
+        {# cart_item_count comes from cart.context_processors.cart_summary; the badge hides at zero. With JavaScript the link opens the cart drawer (static/js/drawer.js). #}
+        {% with count=cart_item_count %}
+        <a class="cart-link" href="{% url 'cart:detail' %}"{% if request.resolver_match.view_name == "cart:detail" %} aria-current="page"{% endif %}>
+          <span class="cart-icon">{% include "includes/icon.html" with name="bag" %}<span class="cart-count" id="cart-count" aria-hidden="true"{% if not count %} hidden{% endif %}>{% if count > 99 %}99+{% else %}{{ count }}{% endif %}</span></span>
+          <span class="cart-label">Cart</span><span class="visually-hidden">, {% if count %}{{ count }} item{{ count|pluralize }}{% else %}empty{% endif %}</span>
+        </a>
+        {% endwith %}
+        {% endblock %}
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="visually-hidden">Menu</span>
+          {% include "includes/icon.html" with name="menu" cls="icon-open" %}
+          {% include "includes/icon.html" with name="close" cls="icon-close" %}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {# Live regions only announce changes, so static/js/main.js copies the messages below into these once the page has loaded: errors into the alert, the rest into the status. #}
+    <div class="visually-hidden" role="status" id="announce-status"></div>
+    <div class="visually-hidden" role="alert" id="announce-alert"></div>
+    {% if messages %}
+    <div class="container" data-messages>
+      <ul class="messages">
+        {# Plain, auto-escaped text. Extra tags (core/templatetags/flash.py): "view-cart" adds a link to the cart; "at-<id>" shows the message inside that element (main.js). #}
+        {% for message in messages %}{% with target=message|message_target %}<li class="{{ message.level_tag }}"{% if target %} data-target="{{ target }}"{% endif %}><span>{{ message }}</span>{% if message|has_message_tag:"view-cart" %}<a class="message-link" href="{% url 'cart:detail' %}">View cart</a>{% endif %}</li>{% endwith %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-logo">{{ site_config.store_name }}</p>
+          {% if site_config.tagline %}<p class="footer-tagline">{{ site_config.tagline }}</p>{% endif %}
+          {% if site_config.instagram_url or site_config.facebook_url %}
+          <ul class="social" aria-label="Follow us">
+            {% if site_config.instagram_url %}<li><a href="{{ site_config.instagram_url }}" rel="noopener" target="_blank">{% include "includes/icon.html" with name="instagram" %}<span class="visually-hidden">Instagram</span></a></li>{% endif %}
+            {% if site_config.facebook_url %}<li><a href="{{ site_config.facebook_url }}" rel="noopener" target="_blank">{% include "includes/icon.html" with name="facebook" %}<span class="visually-hidden">Facebook</span></a></li>{% endif %}
+          </ul>
+          {% endif %}
+        </div>
+
+        <nav class="footer-col" aria-label="Shop">
+          <h2 class="footer-title">Shop</h2>
+          <ul class="footer-links footer-links-lg">
+            <li><a href="{% url 'catalog:shop' %}">Shop all</a></li>
+            {% for category in nav_categories|slice:":4" %}<li><a href="{% url 'catalog:category' category.slug %}">{{ category.name }}</a></li>{% endfor %}
+            <li><a href="{% url 'core:about' %}">Our story</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Policies">
+          <h2 class="footer-title">Help &amp; policies</h2>
+          <ul class="footer-links">
+            {# "as" never raises: the cart tests also render pages under URLconfs without the orders app. #}
+            {% url 'orders:track' as track_url %}{% if track_url %}<li><a href="{{ track_url }}">Track your order</a></li>{% endif %}
+            <li><a href="{% url 'core:page' 'shipping-policy' %}">Shipping policy</a></li>
+            <li><a href="{% url 'core:page' 'refund-policy' %}">Refund &amp; cancellation</a></li>
+            <li><a href="{% url 'core:page' 'privacy-policy' %}">Privacy policy</a></li>
+            <li><a href="{% url 'core:page' 'terms' %}">Terms &amp; conditions</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col footer-contact">
+          <h2 class="footer-title">Get in touch</h2>
+          <ul class="footer-links">
+            {% if site_config.whatsapp_url %}<li><a class="footer-wa" href="{{ site_config.whatsapp_url }}" rel="noopener" target="_blank">{% include "includes/whatsapp_glyph.html" %}Chat on WhatsApp</a></li>{% endif %}
+            {% if site_config.phone %}<li><a href="{{ site_config.phone_url }}">{% include "includes/icon.html" with name="phone" %}{{ site_config.phone }}</a></li>{% endif %}
+            {% if site_config.support_email %}<li><a href="mailto:{{ site_config.support_email }}">{% include "includes/icon.html" with name="mail" %}{{ site_config.support_email }}</a></li>{% endif %}
+            {% if site_config.business_address %}<li class="footer-address">{% include "includes/icon.html" with name="pin" %}<span>{{ site_config.business_address|linebreaksbr }}</span></li>{% endif %}
+            {% if not site_config.whatsapp_url and not site_config.phone and not site_config.support_email %}<li><a href="{% url 'core:contact' %}">{% include "includes/icon.html" with name="chat" %}Send us a message</a></li>{% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {% now "Y" %} {{ site_config.store_name }}. All prices in INR, inclusive of taxes.</p>
+        <p class="footer-legal">
+          {% if site_config.fssai_number %}<span>FSSAI Lic. No. {{ site_config.fssai_number }}</span>{% endif %}
+          {% if site_config.gstin %}<span>GSTIN {{ site_config.gstin }}</span>{% endif %}
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  {# Phones: shortcuts along the bottom of the screen. Checkout, payment and invoice pages leave this block empty, so nothing distracts from paying. #}
+  {% block tabbar %}
+  {% with current=request.resolver_match.view_name count=cart_item_count %}
+  <div class="tabbar-spacer has-tabbar" aria-hidden="true"></div>
+  <nav class="tabbar" aria-label="Shortcuts">
+    <a href="{% url 'core:home' %}"{% if current == "core:home" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="home" %}<span>Home</span></a>
+    <a href="{% url 'catalog:shop' %}"{% if current == "catalog:shop" or current == "catalog:category" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="bag" %}<span>Shop</span></a>
+    <a href="{% url 'catalog:shop' %}#search">{% include "includes/icon.html" with name="search" %}<span>Search</span></a>
+    <a class="tabbar-cart" href="{% url 'cart:detail' %}"{% if current == "cart:detail" %} aria-current="page"{% endif %} data-cart-trigger><span class="tabbar-icon">{% include "includes/icon.html" with name="cart" %}<span class="tabbar-count" data-cart-count aria-hidden="true"{% if not count %} hidden{% endif %}>{% if count > 99 %}99+{% else %}{{ count }}{% endif %}</span></span><span>Cart</span><span class="visually-hidden">, {% if count %}{{ count }} item{{ count|pluralize }}{% else %}empty{% endif %}</span></a>
+    {% if user.is_authenticated %}<a href="{% url 'accounts:dashboard' %}"{% if request.resolver_match.app_name == "accounts" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="user" %}<span>Account</span></a>{% else %}<a href="{% url 'accounts:login' %}"{% if current == "accounts:login" %} aria-current="page"{% endif %}>{% include "includes/icon.html" with name="user" %}<span>Log in</span></a>{% endif %}
+  </nav>
+  {% endwith %}
+  {% endblock %}
+
+  {% block whatsapp_float %}
+  {% if site_config.whatsapp_url %}
+  <aside aria-label="Chat on WhatsApp">
+    <a class="wa-float" href="{{ site_config.whatsapp_url }}" rel="noopener" target="_blank" aria-label="Chat with us on WhatsApp">{% include "includes/whatsapp_glyph.html" %}</a>
+  </aside>
+  {% endif %}
+  {% endblock %}
+
+  {# Toasts (static/js/main.js moves flash messages here) and the cart drawer (static/js/drawer.js fills it from /cart/drawer/). Both need JavaScript; without it messages stay at the top of the page and the cart link opens the cart page. #}
+  <div class="toasts" data-toasts></div>
+  {% block cart_drawer %}
+  <dialog class="drawer" id="cart-drawer" aria-labelledby="cart-drawer-title" data-drawer data-drawer-url="{% url 'cart:drawer' %}">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="cart-drawer-title">Your cart</h2>
+        <button class="icon-btn" type="button" data-drawer-close>{% include "includes/icon.html" with name="close" %}<span class="visually-hidden">Close the cart</span></button>
+      </div>
+      <div class="drawer-body" data-drawer-body></div>
+    </div>
+  </dialog>
+  {% endblock %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+  <script src="{% static 'js/drawer.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

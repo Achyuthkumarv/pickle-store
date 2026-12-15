@@ -1,0 +1,30 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Log in | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Log in to your {{ site_config.store_name }} account.{% endblock %}
+
+{% block auth_card %}
+{# accounts.views.LoginView. next_url is already checked (a page on this site); guest_checkout_url is set when that page is checkout. #}
+<p class="eyebrow">My account</p>
+<h1 class="auth-title">Log in</h1>
+<p class="auth-lead">{% if guest_checkout_url %}Log in to use your saved addresses at checkout. The items in your cart come with you.{% else %}Welcome back! Log in to see your orders and saved addresses.{% endif %}</p>
+
+<form class="auth-form" method="post" action="{% url 'accounts:login' %}" novalidate data-one-submit>
+  {% csrf_token %}
+  {# A wrong login, a rate limit (accounts.throttle) or a missing field: focused by main.js. #}
+  {% include "includes/error_summary.html" %}
+  {% include "includes/form_field.html" with field=form.username %}
+  {% include "includes/form_field.html" with field=form.password %}
+  <p class="auth-forgot"><a href="{{ reset_url }}">Forgot password?</a></p>
+  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+  <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+</form>
+
+{% if guest_checkout_url %}
+<div class="auth-or" aria-hidden="true"><span>or</span></div>
+<a class="btn btn-outline btn-lg btn-block auth-guest" href="{{ guest_checkout_url }}">Continue as guest{% include "includes/icon.html" with name="arrow-right" %}</a>
+<p class="auth-note">No account needed: you can place your order as a guest.</p>
+{% endif %}
+
+<p class="auth-switch">New here? <a href="{{ register_url }}">Create an account</a></p>
+{% endblock %}

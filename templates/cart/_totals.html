@@ -1,0 +1,31 @@
+{% load money %}
+{# Order totals, shared by the cart page and checkout. Needs `totals` from cart.services.compute_totals() (the only place amounts are worked out; this template does no arithmetic); optional `item_count`, and `excluded` when lines with problems were left out of the totals. #}
+<dl class="totals">
+  <div class="totals-row">
+    <dt>Subtotal{% if item_count %} <span class="totals-muted">({{ item_count }} item{{ item_count|pluralize }})</span>{% endif %}</dt>
+    <dd>{{ totals.subtotal|rupee }}</dd>
+  </div>
+  {% if totals.discount %}
+  <div class="totals-row totals-discount">
+    <dt>Discount{% if totals.coupon_code %} <span class="totals-muted">({{ totals.coupon_code }})</span>{% endif %}</dt>
+    <dd>&minus;{{ totals.discount|rupee }}</dd>
+  </div>
+  {% endif %}
+  <div class="totals-row">
+    <dt>Delivery</dt>
+    <dd>{% if totals.shipping %}{{ totals.shipping|rupee }}{% else %}<span class="totals-free">Free</span>{% endif %}</dd>
+  </div>
+  {% if totals.cod_charge %}
+  <div class="totals-row">
+    <dt>Cash on delivery charge</dt>
+    <dd>{{ totals.cod_charge|rupee }}</dd>
+  </div>
+  {% endif %}
+  <div class="totals-row totals-grand">
+    <dt>Total</dt>
+    <dd>{{ totals.total|rupee }}</dd>
+  </div>
+</dl>
+{% if excluded %}<p class="totals-excluded">Totals exclude items that need your attention.</p>{% endif %}
+<p class="totals-note">Inclusive of all taxes</p>
+{% include "cart/_free_delivery.html" %}

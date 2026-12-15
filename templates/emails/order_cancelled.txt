@@ -1,0 +1,16 @@
+{% autoescape off %}{% load money %}Your order {{ order.number }} has been cancelled
+
+Hi {{ order.first_name }}, we're sorry: your order won't be sent. {{ money_note }}
+
+See your order: {{ order_url }}
+
+WHAT WAS IN THE ORDER
+{% include "emails/_order_summary.txt" %}
+Questions about your order? Mention {{ order.number }} and we'll help.{% if site_config.support_email %}
+- Reply to this email{% endif %}{% if whatsapp_link %}
+- WhatsApp: {{ whatsapp_link }}{% endif %}{% if site_config.phone %}
+- Call us on {{ site_config.phone }}{% endif %}{% if not site_config.support_email and not whatsapp_link and not site_config.phone %}
+- Send us a message: {{ contact_url }}{% endif %}
+
+{{ site_config.store_name }}
+{% endautoescape %}

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load static money phone %}
+
+{% block title %}Checkout | {{ site_config.store_name }}{% endblock %}
+{% block meta_description %}Checkout at {{ site_config.store_name }}.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+{# No floating WhatsApp button here (it would cover totals and the button); the page links to WhatsApp below the button instead. #}
+{% block body_class %}{% endblock %}
+{% block whatsapp_float %}{% endblock %}
+{% block tabbar %}{% endblock %}
+
+{% block content %}
+{# One page, three numbered steps, POST once. Totals come from orders.services.quote_checkout() (cart.services.compute_totals() for each payment method on offer); this page does no arithmetic. static/js/orders.js only shows the totals block and button text that belong to the chosen payment card; without JavaScript everything still works and the server's totals decide. #}
+<section class="page-header checkout-header">
+  <div class="container">
+    <h1>Checkout</h1>
+    <p class="page-meta checkout-secure">{% include "includes/icon.html" with name="lock" %}Secure checkout</p>
+  </div>
+</section>
+
+<section class="section section-tight checkout-section" aria-label="Checkout">
+  <div class="container">
+    {% if not store_open %}
+    <div class="notice notice-closed" role="status">
+      {% include "includes/icon.html" with name="clock" %}
+      <p><strong>Checkout is closed.</strong> {{ closed_message }}</p>
+    </div>
+    {% endif %}
+
+    <div class="checkout-layout">
+      {# Phones: a "Show order summary" bar at the top, closed by orders.js on load. Wider screens: a sticky column that stays open. Without JavaScript it is simply open. #}
+      <details class="checkout-summary" open data-checkout-summary>
+        <summary class="checkout-summary-toggle">
+          <span class="checkout-summary-toggle-label">{% include "includes/icon.html" with name="cart" %}<span class="when-closed">Show order summary</span><span class="when-open">Hide order summary</span></span>
+          <span class="checkout-summary-toggle-total" data-summary-total>{{ selected_totals.total|rupee }}</span>
+        </summary>
+        <div class="checkout-summary-body">
+          <h2 class="checkout-summary-title">Order summary</h2>
+          <ul class="checkout-items">
+            {% for item in items %}
+            {% with variant=item.variant product=item.variant.product image=item.variant.product.primary_image %}
+            <li class="checkout-item">
+              <span class="checkout-item-media">
+                {% if image %}<img src="{% if image.thumbnail %}{{ image.thumbnail.url }}{% else %}{{ image.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">{% else %}<span class="checkout-item-placeholder">{% include "includes/brand_mark.html" %}</span>{% endif %}
+                <span class="checkout-item-qty" aria-hidden="true">{{ item.quantity }}</span>
+              </span>
+              <span class="checkout-item-info">
+                <span class="checkout-item-name">{{ product.name }}</span>
+                <span class="checkout-item-meta">{{ variant.size_label }} &middot; {{ item.quantity }} &times; {{ variant.price|rupee }}</span>
+              </span>
+              <span class="checkout-item-total">{{ item.line_total|rupee }}</span>
+            </li>
+            {% endwith %}
+            {% endfor %}
+          </ul>
+          <p class="checkout-edit"><a class="text-link" href="{% url 'cart:detail' %}">{% include "includes/icon.html" with name="arrow-left" %}Edit cart</a></p>
+          {% if cart.coupon and selected_totals.coupon_error %}
+          <p class="checkout-coupon-note">{% include "includes/icon.html" with name="tag" %}<span>{{ selected_totals.coupon_error }}</span></p>
+          {% endif %}
+          {% for method, totals in quote.totals.items %}
+          <div class="checkout-totals" data-totals-for="{{ method }}"{% if method != selected_method %} hidden{% endif %}>
+            {% include "cart/_totals.html" with totals=totals item_count=item_count %}
+          </div>
+          {% endfor %}
+        </div>
+      </details>
+      {# Closed on phones before the first paint, so the form doesn't jump up when orders.js runs (layout shift). #}
+      <script>if (!window.matchMedia("(min-width: 900px)").matches) document.querySelector("[data-checkout-summary]").open = false;</script>
+
+      <form class="checkout-form" method="post" action="{% url 'orders:checkout' %}" novalidate data-checkout-form>
+        {% csrf_token %}
+        {# The totals this page shows, one key per payment method; the order is only placed for the chosen method's amounts. #}
+        {% for method, key in quote.keys.items %}<input type="hidden" name="checkout_key_{{ method }}" value="{{ key }}">{% endfor %}
+
+        {% if form.errors %}
+        {# Focused by orders.js after a failed submit; each link moves to the field it names. #}
+        <div class="form-errors error-summary" role="alert" tabindex="-1" data-form-errors>
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          {% if error_links %}
+          <p class="error-summary-title">Please check {% if error_links|length == 1 %}this detail{% else %}these details{% endif %}:</p>
+          <ul class="error-summary-list">
+            {% for target, message in error_links %}<li><a href="#{{ target }}">{{ message }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="checkout-fields">
+          {% if not user.is_authenticated %}
+          {# Guests: log in and come straight back here; the cart is merged into theirs on login. #}
+          <p class="checkout-login">{% include "includes/icon.html" with name="user" %}<span>Have an account? <a href="{% url 'accounts:login' %}?next={% url 'orders:checkout' %}">Log in</a> to use your saved addresses, or simply carry on as a guest.</span></p>
+          {% endif %}
+          <fieldset class="card checkout-step"{% if not store_open %} disabled{% endif %}>
+            <legend><h2 class="checkout-step-title"><span class="step-num" aria-hidden="true">1</span>Contact</h2></legend>
+            {% include "includes/form_field.html" with field=form.full_name %}
+            <div class="form-row">
+              {% include "includes/form_field.html" with field=form.email %}
+              {% include "includes/form_field.html" with field=form.phone %}
+            </div>
+            {% if "whatsapp_updates" in form.fields %}{% include "includes/checkbox_field.html" with field=form.whatsapp_updates %}{% endif %}
+          </fieldset>
+
+          <fieldset class="card checkout-step"{% if not store_open %} disabled{% endif %}>
+            <legend><h2 class="checkout-step-title"><span class="step-num" aria-hidden="true">2</span>Delivery address</h2></legend>
+            {% if address_options %}
+            {# Signed-in customers: their saved addresses (orders.views._saved_address_options). The server copies the chosen one into the order (address_id); orders.js also fills the fields from it and folds the fields away. #}
+            <fieldset class="saved-addresses{% if form.address_id.errors %} has-error{% endif %}" data-saved-addresses data-new-value="{{ new_address_value }}"{% if form.address_id.errors %} aria-describedby="{{ form.address_id.auto_id }}_error"{% endif %}>
+              <legend class="saved-addresses-title">Deliver to</legend>
+              <div class="address-options">
+                {% for radio, address in address_options %}
+                <label class="address-option{% if not address %} is-new{% endif %}" for="{{ radio.id_for_label }}">
+                  {{ radio.tag }}
+                  <span class="address-option-body">
+                    {% if address %}
+                    <span class="address-option-name">{{ address.full_name }}{% if address.is_default %} <span class="address-option-default">Default</span>{% endif %}</span>
+                    <span class="address-option-lines">{% for line in address.street_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</span>
+                    <span class="address-option-phone">{{ address.phone|phone }}</span>
+                    {% else %}
+                    <span class="address-option-name">{% include "includes/icon.html" with name="plus" %}A new address</span>
+                    <span class="address-option-lines">Deliver somewhere else</span>
+                    {% endif %}
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+              {% if form.address_id.errors %}<div class="field-errors" id="{{ form.address_id.auto_id }}_error">{% for error in form.address_id.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+              <p class="saved-addresses-hint">A saved address fills in the name and mobile number above too. To use other details, choose &ldquo;A new address&rdquo; and type them below.</p>
+            </fieldset>
+            {% endif %}
+            <div class="new-address{% if collapse_address_fields %} is-collapsed{% endif %}" data-new-address>
+              {% include "includes/form_field.html" with field=form.line1 %}
+              {% include "includes/form_field.html" with field=form.line2 %}
+              <div class="form-row">
+                {% include "includes/form_field.html" with field=form.city %}
+                {% include "includes/form_field.html" with field=form.pincode %}
+              </div>
+              {% include "includes/form_field.html" with field=form.state %}
+              {% if "save_address" in form.fields %}{% include "includes/checkbox_field.html" with field=form.save_address %}{% endif %}
+            </div>
+            {% include "includes/form_field.html" with field=form.customer_note %}
+          </fieldset>
+
+          {% if quote.is_free %}
+          <section class="card checkout-step" aria-labelledby="step-payment">
+            <h2 class="checkout-step-title" id="step-payment"><span class="step-num" aria-hidden="true">3</span>Payment</h2>
+            <p class="checkout-free">{% include "includes/icon.html" with name="check" %}<span>Nothing to pay: your coupon covers the whole order.</span></p>
+          </section>
+          {% else %}
+          <fieldset class="card checkout-step{% if form.payment_method.errors %} has-error{% endif %}"{% if form.payment_method.errors %} aria-describedby="{{ form.payment_method.auto_id }}_error"{% endif %}{% if not store_open %} disabled{% endif %}>
+            <legend><h2 class="checkout-step-title"><span class="step-num" aria-hidden="true">3</span>Payment</h2></legend>
+            <div class="pay-options">
+              {% for option in options %}
+              <label class="pay-option" for="{{ option.radio.id_for_label }}" data-pay-option data-button="{{ option.button_label }}" data-total="{{ option.totals.total|rupee }}">
+                {{ option.radio.tag }}
+                <span class="pay-option-body">
+                  <span class="pay-option-title">{{ option.title }}</span>
+                  <span class="pay-option-desc">{{ option.description }}</span>
+                  {% if option.extra %}<span class="pay-option-extra">{{ option.extra }}</span>{% endif %}
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+            {% if form.payment_method.errors %}<div class="field-errors" id="{{ form.payment_method.auto_id }}_error">{% for error in form.payment_method.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+          </fieldset>
+          {% endif %}
+
+          <div class="checkout-submit">
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-checkout-button{% if not store_open %} disabled{% endif %}>{% include "includes/icon.html" with name="lock" %}<span data-button-text>{{ button_label }}</span></button>
+            <p class="checkout-terms">By placing your order you agree to our <a href="{% url 'core:page' 'terms' %}">terms</a> and <a href="{% url 'core:page' 'refund-policy' %}">refund policy</a>.</p>
+            <ul class="checkout-assurance">
+              {% if site_config.delivery_estimate_text %}<li>{% include "includes/icon.html" with name="truck" %}<span>{{ site_config.delivery_estimate_text }}</span></li>{% endif %}
+              {% if not quote.is_free %}<li>{% include "includes/icon.html" with name="lock" %}<span>Secure payments by Razorpay. We never see your card or UPI details.</span></li>{% endif %}
+              {% if site_config.fssai_number %}<li>{% include "includes/icon.html" with name="shield" %}<span>FSSAI Lic. No. {{ site_config.fssai_number }}</span></li>{% endif %}
+              {% if site_config.whatsapp_url %}<li>{% include "includes/icon.html" with name="chat" %}<span>Questions? <a href="{{ site_config.whatsapp_url }}" rel="noopener" target="_blank">Chat with us on WhatsApp</a></span></li>{% endif %}
+            </ul>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}{% if saved_addresses %}{{ saved_addresses|json_script:"saved-addresses-data" }}{% endif %}<script src="{% static 'js/orders.js' %}" defer></script>{% endblock %}

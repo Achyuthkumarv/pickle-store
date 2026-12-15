@@ -1,0 +1,41 @@
+{% load money %}
+{# One cart line. Needs `item` from cart.services.cart_lines(), with item.issue set by the view (a cart.services.CartIssue, or None). #}
+{% with variant=item.variant product=item.variant.product issue=item.issue image=item.variant.product.primary_image %}
+<li class="cart-line{% if issue %} has-issue is-{{ issue.kind }}{% endif %}" id="line-{{ item.pk }}">
+  <div class="cart-line-media">
+    {% if issue.kind != "unavailable" %}<a href="{{ product.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% endif %}
+    {% if image %}<img src="{% if image.thumbnail %}{{ image.thumbnail.url }}{% else %}{{ image.image.url }}{% endif %}" alt="" width="600" height="600" loading="lazy" decoding="async">{% else %}<span class="cart-line-placeholder">{% include "includes/brand_mark.html" %}</span>{% endif %}
+    {% if issue.kind != "unavailable" %}</a>{% endif %}
+  </div>
+
+  <div class="cart-line-info">
+    <h3 class="cart-line-title">{% if issue.kind == "unavailable" %}{{ product.name }}{% else %}<a href="{{ product.get_absolute_url }}">{{ product.name }}</a>{% endif %}</h3>
+    <p class="cart-line-meta">{{ variant.size_label }} <span aria-hidden="true">&middot;</span> {{ variant.price|rupee }}{% if item.quantity > 1 %} each{% endif %}</p>
+    {% if not issue and item.quantity >= variant.stock %}<p class="cart-line-stock">That's all we have in stock</p>{% endif %}
+  </div>
+
+  <form class="cart-qty" method="post" action="{% url 'cart:update' item.pk %}">
+    {% csrf_token %}
+    <button class="cart-qty-btn" type="submit" name="quantity" value="{{ item.quantity|add:"-1" }}"{% if item.quantity <= 1 or issue and issue.kind != "short" %} disabled{% endif %}><span aria-hidden="true">&minus;</span><span class="visually-hidden">One less {{ product.name }}, {{ variant.size_label }}</span></button>
+    <span class="cart-qty-value"><span class="visually-hidden">Quantity: </span>{{ item.quantity }}</span>
+    <button class="cart-qty-btn" type="submit" name="quantity" value="{{ item.quantity|add:"1" }}"{% if issue or item.quantity >= variant.stock %} disabled{% endif %}><span aria-hidden="true">+</span><span class="visually-hidden">One more {{ product.name }}, {{ variant.size_label }}</span></button>
+  </form>
+
+  <p class="cart-line-total"><span class="visually-hidden">Line total: </span>{{ item.line_total|rupee }}</p>
+
+  <form class="cart-remove-form" method="post" action="{% url 'cart:remove' item.pk %}">
+    {% csrf_token %}
+    <button class="cart-remove" type="submit">{% include "includes/icon.html" with name="trash" %}<span>Remove</span><span class="visually-hidden"> {{ product.name }}, {{ variant.size_label }}</span></button>
+  </form>
+
+  {% if issue %}
+  {# Shown, never fixed, on GET: the customer chooses. "short" sets the quantity to what is left; the others remove the line. #}
+  <form class="cart-line-issue" method="post" action="{% if issue.kind == "short" %}{% url 'cart:update' item.pk %}{% else %}{% url 'cart:remove' item.pk %}{% endif %}">
+    {% csrf_token %}
+    <p><strong>{{ issue.message }}</strong> &mdash; <button class="link-button" type="submit"{% if issue.kind == "short" %} name="quantity" value="{{ issue.available }}"{% endif %}>{{ issue.fix }}<span class="visually-hidden">{% if issue.kind == "short" %} of {{ product.name }}, {{ variant.size_label }} to {{ issue.available }}{% else %} from your cart: {{ product.name }}, {{ variant.size_label }}{% endif %}</span></button></p>
+  </form>
+  {% endif %}
+  {# A message about this line (cart:update redirects to #line-<pk>) is moved here by main.js. #}
+  <ul class="messages cart-line-messages" data-message-slot hidden></ul>
+</li>
+{% endwith %}

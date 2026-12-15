@@ -1,0 +1,9 @@
+# Runtime dependencies. Versions verified in docs/plan/phase-00-docs.md.
+Django==5.2.17
+psycopg[binary]==3.3.6
+gunicorn==26.2.0
+whitenoise==6.12.0
+Pillow==12.3.0
+django-environ==0.14.0
+# Razorpay payments (Phase 5); brings in requests.
+razorpay==2.0.1

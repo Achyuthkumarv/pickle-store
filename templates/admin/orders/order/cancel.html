@@ -1,0 +1,30 @@
+{% extends "admin/orders/order/page_base.html" %}
+{% load money %}
+{% comment %}Asks before cancelling one order (OrderAdmin.cancel_view; the rules are orders.workflow.cancel_plan).{% endcomment %}
+{% block crumb %}Cancel{% endblock %}
+{% block content %}
+<div class="store-confirm">
+  <p class="store-panel__summary">{{ status_badge }} {{ payment_badge }} <span class="store-panel__facts">{{ original.total|rupee }} · {{ original.full_name }} · {{ original.get_payment_method_display }}</span></p>
+  {% if plan.allowed %}
+    <p class="store-confirm__lead">{{ plan.summary }}</p>
+    {% if items %}
+      <h2 class="store-confirm__heading">In this order</h2>
+      <ul class="store-confirm__items">{% for item in items %}<li>{{ item.quantity }} × {{ item.product_name }} ({{ item.size_label }})</li>{% endfor %}</ul>
+    {% endif %}
+    <p>A cancelled order can't be reopened. The customer isn't emailed about it, so let them know yourself if needed.</p>
+    <form method="post" novalidate data-submit-once>{% csrf_token %}
+      {% for field in form %}{% include "admin/orders/order/_field.html" %}{% endfor %}
+      <div class="store-actions">
+        <button type="submit" class="store-button store-button--danger-solid">Yes, cancel order {{ original.number }}</button>
+        <a class="store-button store-button--secondary" href="{{ change_url }}">No, keep it</a>
+      </div>
+    </form>
+  {% else %}
+    <p class="errornote">This order can't be cancelled. {{ plan.summary }}</p>
+    <div class="store-actions">
+      {% if refund_url %}<a class="store-button store-button--primary" href="{{ refund_url }}">Refund it instead…</a>{% endif %}
+      <a class="store-button store-button--secondary" href="{{ change_url }}">Back to the order</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,405 @@
+{
+  "source": "https://github.com/google/fonts/tree/66928797f271fed5ee428544e7229685e2d90127",
+  "families": {
+    "fraunces": {
+      "name": "Fraunces",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "Fraunces-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 63700
+        },
+        {
+          "file": "Fraunces-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 53444
+        },
+        {
+          "file": "Fraunces-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 76724
+        },
+        {
+          "file": "Fraunces-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 64520
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+          "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/fraunces/Fraunces-Italic%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+          "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Times New Roman",
+          "Liberation Serif",
+          "Times"
+        ],
+        "size_adjust": 117.34,
+        "ascent": 83.35,
+        "descent": 21.73,
+        "line_gap": 0.0
+      }
+    },
+    "manrope": {
+      "name": "Manrope",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "Manrope-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 23152
+        },
+        {
+          "file": "Manrope-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 13852
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/manrope/Manrope%5Bwght%5D.ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Arial",
+          "Liberation Sans",
+          "Helvetica"
+        ],
+        "size_adjust": 104.35,
+        "ascent": 102.15,
+        "descent": 28.75,
+        "line_gap": 0.0
+      }
+    },
+    "cormorant-garamond": {
+      "name": "Cormorant Garamond",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "CormorantGaramond-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 40336
+        },
+        {
+          "file": "CormorantGaramond-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 32792
+        },
+        {
+          "file": "CormorantGaramond-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 41756
+        },
+        {
+          "file": "CormorantGaramond-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 32140
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf",
+          "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf",
+          "sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Times New Roman",
+          "Liberation Serif",
+          "Times"
+        ],
+        "size_adjust": 97.36,
+        "ascent": 94.91,
+        "descent": 29.48,
+        "line_gap": 0.0
+      }
+    },
+    "inter": {
+      "name": "Inter",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "Inter-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 35780
+        },
+        {
+          "file": "Inter-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 51672
+        },
+        {
+          "file": "Inter-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 38236
+        },
+        {
+          "file": "Inter-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 56108
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+          "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/inter/Inter-Italic%5Bopsz%2Cwght%5D.ttf",
+          "sha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Arial",
+          "Liberation Sans",
+          "Helvetica"
+        ],
+        "size_adjust": 107.49,
+        "ascent": 90.13,
+        "descent": 22.44,
+        "line_gap": 0.0
+      }
+    },
+    "space-grotesk": {
+      "name": "Space Grotesk",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "SpaceGrotesk-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 24916
+        },
+        {
+          "file": "SpaceGrotesk-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 17032
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+          "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Arial",
+          "Liberation Sans",
+          "Helvetica"
+        ],
+        "size_adjust": 111.37,
+        "ascent": 88.36,
+        "descent": 26.22,
+        "line_gap": 0.0
+      }
+    },
+    "inter-tight": {
+      "name": "Inter Tight",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "InterTight-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 33244
+        },
+        {
+          "file": "InterTight-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 56496
+        },
+        {
+          "file": "InterTight-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 35540
+        },
+        {
+          "file": "InterTight-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 59872
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/intertight/InterTight%5Bwght%5D.ttf",
+          "sha256": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/intertight/InterTight-Italic%5Bwght%5D.ttf",
+          "sha256": "15d3edf0c3d2560658529b8c4c7398d06c730a4695484c680b6c9ca9e4385be2"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Arial",
+          "Liberation Sans",
+          "Helvetica"
+        ],
+        "size_adjust": 96.98,
+        "ascent": 99.89,
+        "descent": 24.87,
+        "line_gap": 0.0
+      }
+    },
+    "lora": {
+      "name": "Lora",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "Lora-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 37300
+        },
+        {
+          "file": "Lora-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 17340
+        },
+        {
+          "file": "Lora-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 39960
+        },
+        {
+          "file": "Lora-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 18672
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/lora/Lora%5Bwght%5D.ttf",
+          "sha256": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/lora/Lora-Italic%5Bwght%5D.ttf",
+          "sha256": "22d8d8854b53807aa664ca34f2031a9ed57a1d0dea296b8b96cdd3aad937a2b3"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Times New Roman",
+          "Liberation Serif",
+          "Times"
+        ],
+        "size_adjust": 116.8,
+        "ascent": 86.13,
+        "descent": 23.46,
+        "line_gap": 0.0
+      }
+    },
+    "nunito-sans": {
+      "name": "Nunito Sans",
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        {
+          "file": "NunitoSans-normal.latin.woff2",
+          "style": "normal",
+          "subset": "latin",
+          "bytes": 21928
+        },
+        {
+          "file": "NunitoSans-normal.latin-ext.woff2",
+          "style": "normal",
+          "subset": "latin-ext",
+          "bytes": 17940
+        },
+        {
+          "file": "NunitoSans-italic.latin.woff2",
+          "style": "italic",
+          "subset": "latin",
+          "bytes": 23444
+        },
+        {
+          "file": "NunitoSans-italic.latin-ext.woff2",
+          "style": "italic",
+          "subset": "latin-ext",
+          "bytes": 18836
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/nunitosans/NunitoSans%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf",
+          "sha256": "f934d7142fb4784bf828da485b7dcbd90c0c80d514e9d49a5da0ed3a1ae2491d"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/66928797f271fed5ee428544e7229685e2d90127/ofl/nunitosans/NunitoSans-Italic%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf",
+          "sha256": "d9d5db18f3c11221a4fbb553cbc709391c1179964c7eaa4466ef43c78aa4492f"
+        }
+      ],
+      "fallback": {
+        "local": [
+          "Arial",
+          "Liberation Sans",
+          "Helvetica"
+        ],
+        "size_adjust": 101.9,
+        "ascent": 99.22,
+        "descent": 34.64,
+        "line_gap": 0.0
+      }
+    }
+  }
+}
